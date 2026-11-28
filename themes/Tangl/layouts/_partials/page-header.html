@@ -1,0 +1,41 @@
+{{- /*
+  页面标题区
+  参数：
+    ctx          (page)   页面上下文（必填）
+    icon         (string) 标题图标名
+    breadcrumbs  (bool)   是否显示面包屑
+    rss          (bool)   是否显示 RSS 按钮
+    translations (bool)   是否显示翻译列表
+    class        (string) 额外 class
+    description  (string) markdown（默认）或 text
+*/ -}}
+{{- $ctx := .ctx -}}
+{{- $desc := .description | default "markdown" -}}
+<header class="page-header{{ with .class }} {{ . }}{{ end }}">
+  {{- if .breadcrumbs }}
+  {{- partial "breadcrumbs.html" $ctx }}
+  {{- end }}
+  <h1{{ with .icon }} class="has-title-icon"{{ end }}>
+    {{- with .icon }}{{ partial "icon.html" (dict "name" . "size" 24) }}{{ end }}
+    <span>{{ $ctx.Title }}</span>
+    {{- if .rss }}
+    {{- $rss := $ctx.OutputFormats.Get "rss" -}}
+    {{- if eq $ctx.Kind "page" }}{{ $rss = $ctx.Parent.OutputFormats.Get "rss" }}{{ end -}}
+    {{- with $rss }}
+    <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
+      {{- partial "icon.html" (dict "name" "rss" "size" 23) }}
+    </a>
+    {{- end }}
+    {{- end }}
+  </h1>
+  {{- with $ctx.Description }}
+  <div class="post-description">
+    {{- if eq $desc "text" }}{{ . }}{{ else }}{{ . | markdownify }}{{ end -}}
+  </div>
+  {{- end }}
+  {{- if .translations }}
+  <div class="post-meta">
+    {{- partial "translation-list.html" $ctx }}
+  </div>
+  {{- end }}
+</header>

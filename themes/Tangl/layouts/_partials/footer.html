@@ -1,0 +1,37 @@
+{{- /*
+  页脚：版权信息、自定义文本、Hugo 标识、返回顶部按钮与脚本入口。
+  hideFooter / footer.hideCopyright / disableScrollToTop 可分别关闭对应部分。
+*/ -}}
+{{- if not (.Param "hideFooter") }}
+<footer class="footer">
+    {{- if not site.Params.footer.hideCopyright }}
+        {{- if site.Copyright }}
+        <span>{{ site.Copyright | markdownify }}</span>
+        {{- else }}
+        <span>&copy; {{ now.Year }} <a href="{{ "" | relLangURL }}">{{ site.Title }}</a></span>
+        {{- end }}
+        {{- print " · "}}
+    {{- end }}
+
+    {{- with site.Params.footer.text }}
+        {{ . | markdownify }}
+        {{- print " · "}}
+    {{- end }}
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=tangl" rel="noopener" target="_blank">Hugo</a>
+    </span>
+</footer>
+{{- end }}
+
+{{- /* 返回顶部按钮，滚动一定距离后由 app.js 显示 */ -}}
+{{- if (not site.Params.disableScrollToTop) }}
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    {{- partial "icon.html" (dict "name" "chevrons-up" "size" 20) }}
+</a>
+{{- end }}
+
+{{- partial "extend-footer.html" . }}
+
+{{- partial "scripts.html" . }}

@@ -1,0 +1,13 @@
+{{- /*
+  折叠块：
+    summary       折叠标题（必填，支持行内 Markdown）
+    openByDefault 是否默认展开（布尔值，不加引号）
+*/ -}}
+{{ if .Get "summary" }}
+{{ else }}
+{{ warnf "missing value for param 'summary': %s" .Position }}
+{{ end }}
+<p><details {{ if (eq (.Get "openByDefault") true) }} open=true {{ end }}>
+  <summary markdown="span">{{ .Get "summary" | markdownify }}</summary>
+  {{ .Inner | markdownify }}
+</details></p>

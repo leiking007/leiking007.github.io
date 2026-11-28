@@ -1,0 +1,106 @@
+{{- define "main" }}
+
+{{- /* 两栏布局：正文 + 右侧固定目录（宽度足够时） */ -}}
+<div class="post-layout" data-section="{{ .Section }}">
+<article class="post-single">
+  <header class="post-header">
+    {{- /* 面包屑由 ShowBreadCrumbs 控制 */ -}}
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title entry-hint-parent{{ with .Param "titleIcon" }} has-title-icon{{ end }}">
+      {{- with .Param "titleIcon" }}
+      {{- partial "icon.html" (dict "name" . "size" 24) }}
+      {{- end }}
+      <span>{{ .Title }}</span>
+      {{- if .Draft }}
+      {{- partial "draft-hint.html" (dict "size" 35) }}
+      {{- end }}
+    </h1>
+    {{- if .Description }}
+    <div class="post-description">
+      {{ .Description }}
+    </div>
+    {{- end }}
+    {{- /* 标题、日期、作者、阅读时间、翻译、编辑链接等元信息 */ -}}
+    {{- if not (.Param "hideMeta") }}
+    <div class="post-meta">
+      {{- partial "post-meta.html" . -}}
+      {{- partial "translation-list.html" . -}}
+      {{- partial "edit-post.html" . -}}
+      {{- partial "post-canonical.html" . -}}
+    </div>
+    {{- end }}
+    {{/* 分类和标签从文末移到文章顶部 */}}
+    {{- with (.GetTerms "categories") }}
+    <div class="post-categories-line">
+      {{- partial "icon.html" (dict "name" "folder" "size" 13) }}
+      {{- range $i, $category := . }}
+      {{- if $i }}<span class="post-categories-sep">/</span>{{ end }}
+      <a href="{{ $category.RelPermalink }}">{{ $category.LinkTitle }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    {{- with ($.GetTerms $tags) }}
+    <ul class="post-tags post-tags-header">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" (dict "name" "tag" "size" 13) }}{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </header>
+  {{- /* 封面图；hiddenInSingle / hidden 可关闭 */ -}}
+  {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+  {{- /* 正文内的折叠目录，ShowToc 控制 */ -}}
+  {{- if (.Param "ShowToc") }}
+  <div class="toc-inline">
+    {{- partial "toc.html" . }}
+  </div>
+  {{- end }}
+
+  {{- /* 文章正文；disableAnchoredHeadings 可关闭标题锚点 */ -}}
+  {{- if .Content }}
+  <div class="post-content md-content">
+    {{- if not (.Param "disableAnchoredHeadings") }}
+    {{- partial "anchored-headings.html" .Content -}}
+    {{- else }}{{ .Content }}{{ end }}
+  </div>
+  {{- end }}
+
+  {{- partial "extend-post-content.html" . }}
+
+  {{- /* 文末区域：上一篇/下一篇与分享按钮，二者都关闭时不输出 footer */ -}}
+  {{- $showNav := .Param "ShowPostNavLinks" }}
+  {{- $showShare := and site.Params.ShowShareButtons (ne .Params.disableShare true) }}
+  {{- if or $showNav $showShare }}
+  <footer class="post-footer">
+    {{- if $showNav }}
+    {{- partial "post-nav-links.html" . }}
+    {{- end }}
+    {{- if $showShare }}
+    {{- partial "share-icons.html" . -}}
+    {{- end }}
+  </footer>
+  {{- end }}
+
+  {{- /* 评论区扩展点，内容由 comments.html 决定 */ -}}
+  {{- if (.Param "comments") }}
+  {{- partial "comments.html" . }}
+  {{- end }}
+</article>
+
+{{- /* 右侧目录：仅当正文存在标题时输出，内容使用 Hugo 内置 TableOfContents */ -}}
+{{- if (.Param "ShowToc") }}
+{{- $headers := findRE "<h[1-6].*?>(.|\n)+?</h[1-6]>" .Content -}}
+{{- if ge (len $headers) 1 }}
+<aside class="post-toc-side">
+  <div class="post-toc-sticky">
+    <p class="post-toc-title">{{ partial "icon.html" (dict "name" "list-tree" "size" 15) }}{{ i18n "toc" | default "目录" }}</p>
+    {{- .TableOfContents -}}
+  </div>
+</aside>
+{{- end }}
+{{- end }}
+</div>
+
+{{- end }}{{/* end main */}}

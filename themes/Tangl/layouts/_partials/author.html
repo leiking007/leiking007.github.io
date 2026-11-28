@@ -1,0 +1,14 @@
+{{- /*
+  作者名输出：支持单个字符串或字符串数组（数组用逗号连接）。
+  页面级 author 优先于 site.Params.author。
+*/ -}}
+{{- if or .Params.author site.Params.author }}
+    {{- $author := (.Params.author | default site.Params.author) }}
+    {{- $author_type := (printf "%T" $author) }}
+
+    {{- if (or (eq $author_type "[]string") (eq $author_type "[]interface {}")) }}
+        {{- (delimit $author ", " ) }}
+    {{- else }}
+        {{- $author }}
+    {{- end }}
+{{- end -}}

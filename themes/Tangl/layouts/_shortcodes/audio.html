@@ -1,0 +1,3 @@
+{{- /* 音频播放器：参数 src；固定 muted，需要声音时由用户手动取消静音 */ -}}
+{{ $src := (.Get "src") }}
+<audio src="{{ $src }}" controls muted loading="lazy"></audio>

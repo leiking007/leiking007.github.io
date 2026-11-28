@@ -1,0 +1,7 @@
+{{- /*
+  RTL 区块
+  参数：md（是否按 Markdown 渲染），位置参数或命名参数均可
+*/ -}}
+{{- $md := false -}}
+{{- if .IsNamedParams }}{{ $md = .Get "md" }}{{ else }}{{ $md = .Get 0 }}{{ end -}}
+{{- partial "text-direction.html" (dict "dir" "rtl" "md" $md "inner" .Inner) -}}

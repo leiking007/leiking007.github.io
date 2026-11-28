@@ -1,0 +1,11 @@
+# Tangl —— 个人 Hugo 主题
+# 本目录为私有定制版本，不再跟随任何上游主题升级，后续直接在此扩展。
+
+name = "Tangl"
+license = "MIT"
+description = "供个人站点使用与扩展的 Hugo 主题"
+min_version = "0.158.0"
+
+[author]
+  name = "tangl"
+  homepage = "https://pages.leilife.site/"

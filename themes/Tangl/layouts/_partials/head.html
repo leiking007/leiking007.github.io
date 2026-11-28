@@ -1,0 +1,151 @@
+{{- /*
+  页面 <head>：
+    robots / title / meta / canonical / 验证标签
+    样式与搜索资源
+    favicon / RSS / noscript 主题兜底
+    防闪烁主题初始化
+    社交卡片与结构化数据（仅生产环境）
+*/ -}}
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+{{- if hugo.IsProduction | or (eq site.Params.env "production") | and (ne .Params.robotsNoIndex true) }}
+<meta name="robots" content="index, follow">
+{{- else }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+
+{{- /* 标题 */}}
+<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+
+{{- /* 元信息 */}}
+{{- /* 首页用站点关键词，其他页面优先页面 keywords，其次 tags */ -}}
+{{- if .IsHome }}
+{{ with site.Params.keywords -}}<meta name="keywords" content="{{- range $i, $e := . }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}">{{ end }}
+{{- else }}
+<meta name="keywords" content="{{ if .Params.keywords -}}
+    {{- range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
+    {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
+{{- end }}
+<meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
+    {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
+    {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
+<meta name="author" content="{{ (partial "author.html" . ) }}">
+<link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">
+{{- /* 站点验证标签：google / yandex / bing / naver */ -}}
+{{- range $key, $meta := dict "google" "google-site-verification" "yandex" "yandex-verification" "bing" "msvalidate.01" "naver" "naver-site-verification" }}
+{{- with index site.Params.analytics $key }}
+{{- with .SiteVerificationTag }}
+<meta name="{{ $meta }}" content="{{ . }}">
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- /* 样式 */}}
+
+{{- /* 打包顺序：变量 → 重置 → 组件 → 代码高亮 → 响应式 → 扩展样式 */ -}}
+{{- $core := slice
+  (resources.Get "css/base/theme-vars.css")
+  (resources.Get "css/base/reset.css")
+  (resources.Match "css/components/*.css" | resources.Concat "assets/css/components.css")
+  (resources.Get "css/includes/chroma-styles.css")
+  (resources.Get "css/includes/chroma-mod.css")
+  (resources.Get "css/base/zmedia.css")
+  (resources.Match "css/extended/*.css" | resources.Concat "assets/css/extended.css")
+-}}
+{{- $core = $core | resources.Concat "assets/css/core.css" | resources.Minify -}}
+{{- $stylesheet := slice (resources.Get "css/base/license.css") $core | resources.Concat "assets/css/stylesheet.css" -}}
+
+{{- if not site.Params.assets.disableFingerprinting }}
+{{- $stylesheet = $stylesheet | fingerprint }}
+<link crossorigin="anonymous" href="{{ $stylesheet.RelPermalink }}" integrity="{{ $stylesheet.Data.Integrity }}" rel="preload stylesheet" as="style">
+{{- else }}
+<link crossorigin="anonymous" href="{{ $stylesheet.RelPermalink }}" rel="preload stylesheet" as="style">
+{{- end }}
+
+{{- /* 搜索 */}}
+{{- if (eq .Layout `search`) -}}
+<link crossorigin="anonymous" rel="preload" as="fetch" href="../index.json">
+{{- $fastsearch := resources.Get "js/fastsearch.js" | js.Build (dict "params" (dict "fuseOpts" site.Params.fuseOpts)) | resources.Minify }}
+{{- $fusejs := resources.Get "js/fuse.basic.min.js" }}
+{{- $license_js := resources.Get "js/license.js" }}
+{{- if not site.Params.assets.disableFingerprinting }}
+{{- $search := (slice $fusejs $license_js $fastsearch ) | resources.Concat "assets/js/search.js" | fingerprint }}
+<script defer crossorigin="anonymous" src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>
+{{- else }}
+{{- $search := (slice $fusejs $fastsearch ) | resources.Concat "assets/js/search.js" }}
+<script defer crossorigin="anonymous" src="{{ $search.RelPermalink }}"></script>
+{{- end }}
+{{- end -}}
+
+{{- /* 站点图标与浏览器主题色 */ -}}
+<link rel="icon" href="{{ site.Params.assets.favicon | default "favicon.ico" | relLangURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ site.Params.assets.favicon16x16 | default "favicon-16x16.png" | relLangURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ site.Params.assets.favicon32x32 | default "favicon-32x32.png" | relLangURL }}">
+<meta name="theme-color" content="{{ site.Params.assets.theme_color | default "#2e2e33" }}">
+<meta name="msapplication-TileColor" content="{{ site.Params.assets.msapplication_TileColor | default "#2e2e33" }}">
+
+{{- /* RSS 与多语言 alternate 链接 */ -}}
+{{ range .AlternativeOutputFormats -}}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type | html }}" href="{{ .Permalink | safeURL }}" title="{{ .Name }}">
+{{ end -}}
+{{- range .AllTranslations -}}
+<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+{{ end -}}
+
+{{- /* 禁用 JS 时隐藏交互按钮，并在 auto 模式下按系统偏好补齐深色变量 */ -}}
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    {{- if (and (ne site.Params.defaultTheme "light") (ne site.Params.defaultTheme "dark")) }}
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: #0d1117;
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+    {{- end }}
+</noscript>
+
+{{- /* 防闪烁主题初始化：已保存的选择优先，其次默认值 / 系统偏好 */ -}}
+{{- $defaultTheme := site.Params.defaultTheme | default "auto" }}
+<script>
+    (() => {
+        const stored = {{ if not site.Params.disableThemeToggle }}localStorage.getItem("pref-theme"){{ else }}null{{ end }};
+        const theme = stored || {{ if ne $defaultTheme "auto" }}"{{ $defaultTheme }}"{{ else }}(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"){{ end }};
+        document.documentElement.dataset.theme = theme;
+    })();
+</script>
+
+{{- partial "extend-head.html" . -}}
+
+{{- /* Open Graph / Twitter Card / JSON-LD，仅生产环境输出 */ -}}
+{{- if hugo.IsProduction | or (eq site.Params.env "production") }}
+{{- partial "templates/opengraph.html" . }}
+{{- partial "templates/twitter-cards.html" . }}
+{{- partial "templates/schema-json.html" . }}
+{{- end -}}

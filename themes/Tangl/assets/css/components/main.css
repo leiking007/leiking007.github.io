@@ -1,0 +1,249 @@
+.main {
+    position: relative;
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    margin: auto;
+    padding: var(--gap);
+}
+
+.page-header h1 {
+    font-size: 40px;
+}
+
+.pagination {
+    display: flex;
+}
+
+.pagination a {
+    color: var(--theme);
+    font-size: 13px;
+    line-height: 36px;
+    background: var(--primary);
+    border-radius: calc(36px / 2);
+    padding: 0 16px;
+}
+
+.pagination .next {
+    margin-inline-start: auto;
+}
+
+
+.social-icons a {
+    display: inline-flex;
+    padding: 10px;
+}
+
+.social-icons a svg {
+    height: 26px;
+    width: 26px;
+}
+
+code {
+    direction: ltr;
+}
+
+div.highlight,
+pre {
+    position: relative;
+}
+
+.copy-code {
+    display: none;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(78, 78, 78, 0.8);
+    border-radius: var(--radius);
+    padding: 0 5px;
+    font-size: 14px;
+    user-select: none;
+}
+
+div.highlight:hover .copy-code,
+pre:hover .copy-code {
+    display: block;
+}
+
+/* ===== 页面标题图标 ===== */
+
+h1.has-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+h1.has-title-icon .lucide {
+    flex: none;
+}
+
+/* ===== Lucide 图标 ===== */
+
+.lucide {
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.15em;
+}
+
+/* 顶部导航菜单 */
+.menu a > .lucide {
+    margin-right: 6px;
+    vertical-align: -2px;
+}
+
+/* 文章元信息：日期、阅读时长、字数、作者 */
+.post-meta .lucide,
+.archive-meta .lucide {
+    margin-right: 5px;
+    vertical-align: -2px;
+    opacity: 0.85;
+}
+
+/* 目录标题 */
+.post-toc-title .lucide {
+    margin-right: 6px;
+    vertical-align: -3px;
+}
+
+/* 首页区块标题图标 */
+.home-section-title .lucide {
+    align-self: center;
+}
+
+/* 代码块复制按钮 */
+.copy-code .lucide {
+    margin-right: 4px;
+    vertical-align: -2px;
+}
+
+/* 代码块展开/收起按钮 */
+.code-toggle .lucide {
+    margin-right: 5px;
+    vertical-align: -2px;
+    transition: transform 0.2s ease;
+}
+
+.code-toggle.is-open .lucide {
+    transform: rotate(180deg);
+}
+
+/* 外链图标紧跟在文字后，不再额外占右边距 */
+.menu a > .lucide-external-link {
+    margin-right: 0;
+    margin-inline-start: 2px;
+}
+
+/* ===== 触屏设备：代码复制按钮常显 ===== */
+@media (hover: none) {
+    .copy-code {
+        display: block;
+    }
+}
+
+/* ===== 404 页面 ===== */
+.not-found {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80%;
+    font-size: 160px;
+    font-weight: 700;
+}
+
+/* ===== 页脚与回到顶部 ===== */
+.footer,
+.top-link {
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.footer {
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    margin: auto;
+    padding: calc((var(--footer-height) - var(--gap)) / 2) var(--gap);
+    text-align: center;
+    line-height: 24px;
+}
+
+.footer span {
+    margin-inline-start: 1px;
+    margin-inline-end: 1px;
+}
+
+.footer span:last-child {
+    white-space: nowrap;
+}
+
+.footer a {
+    color: inherit;
+    text-underline-offset: 0.25rem;
+    text-decoration: underline;
+}
+
+.top-link {
+    position: fixed;
+    bottom: 4rem;
+    right: 2rem;
+    z-index: 99;
+    background: var(--tertiary);
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 10px;
+    border-radius: 64px;
+    transition: visibility .3s, opacity .3s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.hidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.top-link,
+.top-link svg {
+    filter: drop-shadow(0px 0px 0px var(--theme));
+}
+
+.footer a:hover,
+.top-link:hover {
+    color: var(--primary);
+}
+
+/* ===== Profile 模式 ===== */
+.buttons,
+.main .profile {
+    display: flex;
+    justify-content: center;
+}
+
+.main .profile {
+    align-items: center;
+    min-height: calc(100vh - var(--header-height) - var(--footer-height) - (var(--gap) * 2));
+    text-align: center;
+}
+
+.profile .profile_inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile img {
+    border-radius: 50%;
+}
+
+.buttons {
+    flex-wrap: wrap;
+    max-width: 400px;
+    gap: 1rem;
+}
+
+.button {
+    background: var(--tertiary);
+    border-radius: var(--radius);
+    padding: 0.4rem 0.8rem;
+}

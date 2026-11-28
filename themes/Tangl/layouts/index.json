@@ -1,0 +1,12 @@
+{{- /*
+  搜索索引：输出全站普通页面，供 fastsearch.js 使用。
+  字段：title / content / permalink / summary。
+  searchHidden: true 的页面以及搜索页、归档页会被排除。
+*/ -}}
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+    {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) }}
+    {{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .RelPermalink "summary" .Summary) -}}
+    {{- end }}
+{{- end -}}
+{{- $index | jsonify -}}

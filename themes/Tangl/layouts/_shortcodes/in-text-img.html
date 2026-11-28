@@ -1,0 +1,6 @@
+{{- /* 行内图片：url 为图片地址，height 缺省 15px，适合文字中的小图标 */ -}}
+{{- $Img := (.Get "url") }}
+{{- $height := (.Get "height") }}
+{{- $alt := (.Get "alt") }}
+
+<img class="in-text" height="{{ $height | default `15` }}" src="{{$Img}}" alt="{{$alt}}">

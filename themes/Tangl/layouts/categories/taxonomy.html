@@ -1,0 +1,45 @@
+{{- define "main" }}
+
+{{- /* 分类总览页：每个分类一张卡片，按文章数从多到少排列 */ -}}
+{{- partial "page-header.html" (dict "ctx" . "icon" "folder" "breadcrumbs" true "class" "category-index-header") }}
+
+{{- if .Content }}
+<div class="post-content md-content">
+  {{ .Content }}
+</div>
+{{- end }}
+
+{{- $terms := .Data.Terms.ByCount }}
+<div class="category-grid">
+  {{- range $terms }}
+  {{- $count := .Count }}
+  {{- with .Page }}
+  <article class="category-card">
+    <header class="category-card-header">
+      <a class="category-card-title" href="{{ .RelPermalink }}">
+        <span class="category-card-icon">{{ partial "icon.html" (dict "name" "folder" "size" 20) }}</span>
+        <span>{{ .LinkTitle }}</span>
+      </a>
+      <span class="category-card-count">{{ $count }} 篇</span>
+    </header>
+    {{- if .Description }}
+    <p class="category-card-desc">{{ .Description }}</p>
+    {{- end }}
+    {{- /* 卡片内只预览最近 3 篇文章 */ -}}
+    {{- $pages := .Pages.ByDate.Reverse }}
+    {{- with first 3 $pages }}
+    <ul class="category-card-posts">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    <a class="category-card-more" href="{{ .RelPermalink }}">
+      查看全部{{ partial "icon.html" (dict "name" "chevron-right" "size" 14) }}
+    </a>
+  </article>
+  {{- end }}
+  {{- end }}
+</div>
+
+{{- end }}

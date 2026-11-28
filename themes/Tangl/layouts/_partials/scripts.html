@@ -1,0 +1,25 @@
+{{- /*
+  站点脚本入口：所有交互统一打包成 app.js，模板不再内联 <script>。
+*/ -}}
+{{- $params := dict
+  "mainSections" (site.MainSections | default (slice "posts"))
+  "showCodeCopy" (and (ne .Layout "archives") (ne .Layout "search") (.Param "ShowCodeCopyButtons"))
+  "icons" (dict
+    "copy" (partial "icon.html" (dict "name" "copy" "size" 13))
+    "check" (partial "icon.html" (dict "name" "check" "size" 13))
+    "chevronDown" (partial "icon.html" (dict "name" "chevron-down" "size" 14))
+  )
+  "labels" (dict
+    "copy" (i18n "code_copy" | default "copy")
+    "copied" (i18n "code_copied" | default "copied!")
+    "expand" "展开代码"
+    "collapse" "收起代码"
+  )
+-}}
+{{- $js := resources.Get "js/app.js" | js.Build (dict "params" $params) | minify -}}
+{{- if not site.Params.assets.disableFingerprinting }}
+{{- $js = $js | fingerprint }}
+<script defer crossorigin="anonymous" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- else }}
+<script defer crossorigin="anonymous" src="{{ $js.RelPermalink }}"></script>
+{{- end }}

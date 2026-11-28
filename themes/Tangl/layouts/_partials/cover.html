@@ -1,0 +1,71 @@
+{{- /*
+  封面图。
+  参数：
+    cxt      (page) 页面上下文
+    IsSingle (bool) 文章页为 true，列表页为 false
+    isHidden (bool) 是否隐藏封面
+
+  封面可为页面资源或全局资源；生产环境会生成多尺寸 srcset。
+*/ -}}
+{{- with .cxt}} {{/* 从 dict 中取页面上下文 */}}
+{{- if (and .Params.cover.image (not $.isHidden)) }}
+<figure class="entry-cover">
+    {{- $loading := cond $.IsSingle "eager" "lazy" }}
+    {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
+    {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
+    {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
+    {{- $responsiveImages := (.Params.cover.responsiveImages | default site.Params.cover.responsiveImages) | default true }}
+
+    {{- $cover := (.Resources.ByType "image").GetMatch (printf "*%s*" (.Params.cover.image)) }}
+    {{- if not $cover }}
+        {{- $cover = (resources.ByType "image").GetMatch (printf "*%s*" (.Params.cover.image)) }}
+    {{- end }}
+    {{- /* 不依赖 cover.relative：能在页面资源或全局资源中找到即可处理 */}}
+
+    {{- $sizes := (slice "360" "480" "720" "1080" "1500") }}
+    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif" "webp") -}}
+
+    {{- $imgdl := (.Params.cover.image) | relLangURL }}
+    {{- if $cover -}}
+        {{- $imgdl = $cover.RelPermalink }}
+    {{- end -}}
+
+    {{- if $addLink }}
+        <a href="{{ $imgdl }}" target="_blank" rel="noopener noreferrer">
+    {{- end }}
+
+    {{- if $cover -}}
+        {{/* 图片存在于页面资源中 */}}
+        {{- if (and (in $processableFormats $cover.MediaType.SubType) ($responsiveImages) (eq $prod true)) }}
+            <img loading="{{$loading}}"
+                srcset='{{- range $size := $sizes -}}
+                            {{- if (ge $cover.Width $size) }}
+                                {{- printf "%s %s" (($cover.Resize (printf "%sx" $size)).RelPermalink) (printf "%sw," $size) }}
+                            {{- end }}
+                        {{- end }}
+                        {{- printf "%s %dw" ($cover.RelPermalink) ($cover.Width) }}'
+                src="{{ $cover.RelPermalink }}"
+                sizes="(min-width: 768px) 720px, 100vw"
+                width="{{ $cover.Width }}" height="{{ $cover.Height }}"
+                alt="{{ $alt }}">
+        {{- else }}{{/* 不可处理的格式或已关闭响应式图片 */}}
+            <img loading="{{ $loading }}" src="{{ $imgdl }}" alt="{{ $alt }}">
+        {{- end }}
+    {{- else }}
+        {{- /* 外部链接 / 绝对地址：不做图片处理 */}}
+        <img loading="{{ $loading }}" src="{{ $imgdl }}" alt="{{ $alt }}">
+    {{- end }}
+
+    {{- if $addLink }}
+        </a>
+    {{- end -}}
+
+    {{- /* 图注：仅文章页显示 */}}
+    {{- if $.IsSingle }}
+        {{ with .Params.cover.caption -}}
+            <figcaption>{{ . | markdownify }}</figcaption>
+        {{- end }}
+    {{- end }}
+</figure>
+{{- end }}{{/* 结束：有封面 */}}
+{{- end -}}{{/* 结束：上下文 */ -}}

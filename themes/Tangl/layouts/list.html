@@ -1,0 +1,93 @@
+{{- define "main" }}
+
+{{- /* 首页开启 profileMode 时使用个人资料页，否则渲染普通文章列表 */ -}}
+{{- if (and site.Params.profileMode.enabled .IsHome) }}
+{{- partial "index-profile.html" . }}
+{{- else }} {{/* if not profileMode */}}
+
+{{- /* 列表页标题区（分类、标签、分区等） */ -}}
+{{- if not .IsHome | and .Title }}
+{{- $termIcon := index (dict "tags" "tag" "categories" "folder") .Type }}
+{{- $showRss := and (or (eq .Kind "term") (eq .Kind "section")) (.Param "ShowRssButtonInSectionTermList") }}
+{{- partial "page-header.html" (dict "ctx" . "icon" $termIcon "breadcrumbs" true "rss" $showRss) }}
+{{- end }}
+
+{{- /* 列表页自身的 Markdown 内容（_index.md） */ -}}
+{{- if .Content }}
+<div class="post-content md-content">
+  {{- if not (.Param "disableAnchoredHeadings") }}
+  {{- partial "anchored-headings.html" .Content -}}
+  {{- else }}{{ .Content }}{{ end }}
+</div>
+{{- end }}
+
+{{- /* 待渲染页面：普通列表取子页面，首页只取 mainSections 且排除 hiddenInHomeList */ -}}
+{{- $pages := union .RegularPages .Sections }}
+
+{{- if .IsHome }}
+{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
+{{- $pages = first 5 $pages }}
+{{- end }}
+
+{{- $paginator := .Paginate $pages }}
+
+{{- /* 首页简介块，仅在分页第一页显示 */ -}}
+{{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
+{{- partial "home-info.html" . }}
+{{- end }}
+
+{{- if .IsHome }}
+<h2 class="home-section-title">{{ partial "icon.html" (dict "name" "newspaper" "size" 18) }}{{ i18n "latest_posts" | default "最新文章" }}</h2>
+{{- end }}
+
+{{- $term := .Data.Term }}
+{{- /* 卡片样式：首页第一篇可突出显示，标签页使用紧凑样式 */ -}}
+{{- range $index, $page := $paginator.Pages }}
+
+{{- $class := "post-entry" }}
+
+{{- $user_preferred := or site.Params.disableSpecial1stPost site.Params.homeInfoParams }}
+{{- if (and $.IsHome (eq $paginator.PageNumber 1) (eq $index 0) (not $user_preferred)) }}
+{{- $class = "first-entry" }}
+{{- else if $term }}
+{{- $class = "post-entry tag-entry" }}
+{{- end }}
+
+{{- partial "post-entry.html" (dict "page" . "class" $class) }}
+{{- end }}
+
+{{- /* 首页底部的归档入口 */ -}}
+{{- if .IsHome }}
+<p class="home-more">
+  <a href="{{ "/archives/" | relLangURL }}">查看全部文章{{ partial "icon.html" (dict "name" "chevron-right" "size" 15) }}</a>
+</p>
+{{- end }}
+
+{{- /* 上一页 / 下一页；ShowPageNums 控制是否显示页码 */ -}}
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+  <nav class="pagination">
+    {{- if $paginator.HasPrev }}
+    <a class="prev" href="{{ $paginator.Prev.URL | relLangURL }}">
+      {{- partial "icon.html" (dict "name" "chevron-left" "size" 15) }}&nbsp;{{ i18n "prev_page" }}&nbsp;
+      {{- if (.Param "ShowPageNums") }}
+      {{- sub $paginator.PageNumber 1 }}/{{ $paginator.TotalPages }}
+      {{- end }}
+    </a>
+    {{- end }}
+    {{- if $paginator.HasNext }}
+    <a class="next" href="{{ $paginator.Next.URL | relLangURL }}">
+      {{- i18n "next_page" }}&nbsp;
+      {{- if (.Param "ShowPageNums") }}
+      {{- add 1 $paginator.PageNumber }}/{{ $paginator.TotalPages }}
+      {{- end }}&nbsp;{{ partial "icon.html" (dict "name" "chevron-right" "size" 15) }}
+    </a>
+    {{- end }}
+  </nav>
+</footer>
+{{- end }}
+
+{{- end }}{{/* end profileMode */}}
+
+{{- end }}{{- /* end main */ -}}

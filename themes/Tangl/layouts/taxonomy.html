@@ -1,0 +1,26 @@
+{{- define "main" }}
+
+{{- /* 通用分类法页：未单独定制的 taxonomy 使用此模板 */ -}}
+{{- if .Title }}
+{{- partial "page-header.html" (dict "ctx" . "description" "text") }}
+{{- end }}
+
+{{- if .Content }}
+<div class="post-content md-content">
+    {{ .Content }}
+</div>
+{{- end }}
+
+<ul class="terms-tags">
+    {{- /* 通用分类法：按字母序输出所有词条及文章数 */ -}}
+    {{- range .Data.Terms.Alphabetical }}
+    {{- $count := .Count }}
+    {{- with .Page }}
+    <li>
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }} <sup><strong><sup>{{ $count }}</sup></strong></sup> </a>
+    </li>
+    {{- end }}
+    {{- end }}
+</ul>
+
+{{- end }}{{/* end main */ -}}

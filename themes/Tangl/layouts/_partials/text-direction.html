@@ -1,0 +1,4 @@
+{{- /* 文本书写方向区块，供 ltr / rtl 短代码复用 */ -}}
+<div dir="{{ .dir }}">
+  {{- if eq .md false }}{{ .inner }}{{ else }}{{ .inner | markdownify }}{{ end -}}
+</div>

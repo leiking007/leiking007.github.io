@@ -3,7 +3,7 @@ baseURL: 'https://pages.leilife.site/'
 languageCode: 'zh-cn'
 defaultContentLanguage: 'zh'
 title: 'Note'
-theme: 'PaperMod'
+theme: 'Tangl'
 enableRobotsTXT: true
 hasCJKLanguage: true
 
@@ -16,7 +16,7 @@ minify:
 
 params:
   env: 'production'
-  description: '一个使用 Hugo + PaperMod 搭建的站点'
+  description: '一个使用 Hugo + Tangl 搭建的站点'
   author: 'tangl'
   mainSections: ['posts']
   archivesPagerSize: 10
@@ -34,11 +34,7 @@ params:
 
   homeInfoParams:
     Title: '你好，欢迎 👋'
-    Content: '这里是使用 Hugo 与 PaperMod 主题搭建的个人站点。'
-
-  socialIcons:
-    - name: 'github'
-      url: 'https://github.com/adityatelange/hugo-PaperMod'
+    Content: '这里是使用 Hugo 与 Tangl 主题搭建的个人站点。'
 
 menu:
   main:

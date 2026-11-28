@@ -1,0 +1,3 @@
+{{- /* 视频播放器：参数 src；固定 muted，不支持 poster / autoplay */ -}}
+{{ $src := (.Get "src") }}
+<video src="{{ $src }}" controls muted></video>

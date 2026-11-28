@@ -1,0 +1,14 @@
+{{- define "main" }}
+
+{{- /* 搜索页标题区 */ -}}
+{{- partial "page-header.html" (dict "ctx" . "icon" "search" "translations" (not (.Param "hideMeta")) "description" "text") }}
+
+{{- /* 输入框和结果列表由 fastsearch.js 接管；index.json 提供数据 */ -}}
+<div id="searchbox" class="searchbox">
+    <input id="searchInput" disabled placeholder="{{ .Params.placeholder | default (printf "%s ↵" .Title) }}"
+        aria-label="search" type="search" autocomplete="off" maxlength="64">
+    <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
+    <ul id="searchResults" class="searchResults" aria-label="search results"></ul>
+</div>
+
+{{- end }}{{/* end main */}}

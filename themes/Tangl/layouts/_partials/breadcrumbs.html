@@ -1,0 +1,15 @@
+{{- /* 面包屑：从首页开始按祖先顺序输出，最后由父模板补齐当前页箭头 */ -}}
+{{- if (.Param "ShowBreadCrumbs") -}}
+<nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+    {{- $ancestors := .Ancestors.Reverse -}}
+    {{- range $i, $bc := $ancestors }}
+        {{- if eq $i 0 }}
+            <a href="{{ $bc.RelPermalink }}">{{ i18n "home" | default "Home" }}</a>
+        {{- else }}
+            {{- partial "icon.html" (dict "name" "chevron-right" "size" 14) }}
+            <a href="{{ $bc.RelPermalink }}">{{ $bc.Title }}</a>
+        {{- end }}
+    {{- end }}
+    {{- partial "icon.html" (dict "name" "chevron-right" "size" 14) }}
+</nav>
+{{- end -}}
