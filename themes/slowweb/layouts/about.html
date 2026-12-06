@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $content := .Content -}}
+{{- $heads := slice -}}
+{{- with .Fragments.Headings -}}{{- $heads = . -}}{{- end -}}
+{{- $h2 := partial "collect-h2.html" $heads -}}
+<main id="main">
+  <div class="about">
+    <section class="about__statement" aria-labelledby="about-title">
+      <h1 id="about-title">{{ .Params.heading | default .Title | safeHTML }}</h1>
+      <div class="about__side">
+        {{- range .Params.side -}}
+          <p>{{ . }}</p>
+        {{- end -}}
+      </div>
+    </section>
+
+    <div class="about__body">
+      <aside class="about__index" aria-label="本页目录">
+        <p>本页</p>
+        <ol>
+          {{- range $i, $h := $h2 -}}
+            <li><a href="#{{ $h.ID }}">{{ printf "%02d" (add $i 1) }} / {{ $h.Title }}</a></li>
+          {{- end -}}
+        </ol>
+      </aside>
+
+      <div class="about__text">
+        {{ $content }}
+      </div>
+    </div>
+
+    <div class="colophon">
+      <div><strong>排版</strong>{{ site.Params.typefaceNote }}</div>
+    </div>
+  </div>
+</main>
+{{ end }}

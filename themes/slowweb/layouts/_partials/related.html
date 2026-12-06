@@ -1,0 +1,21 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $related := site.RegularPages.Related . | first 3 -}}
+{{- $seen := dict .Permalink true -}}
+{{- range $related -}}{{- $seen = merge $seen (dict .Permalink true) -}}{{- end -}}
+{{- if lt (len $related) 3 -}}
+  {{- range $posts.ByDate.Reverse -}}
+    {{- if and (lt (len $related) 3) (not (index $seen .Permalink)) -}}
+      {{- $related = $related | append . -}}
+      {{- $seen = merge $seen (dict .Permalink true) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $related -}}
+  {{- $cat := site.Params.defaultCategory | default "未分类" -}}
+  {{- with .Params.categories -}}{{- $cat = index . 0 -}}{{- end -}}
+  <li><a class="related__link" href="{{ .RelPermalink }}">
+    <span class="related__cat">{{ $cat }}</span>
+    <span class="related__title">{{ .Title }}</span>
+    <span class="related__date">{{ .Date.Format "2006.01.02" }}</span>
+  </a></li>
+{{- end -}}

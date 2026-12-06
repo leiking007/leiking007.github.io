@@ -1,0 +1,57 @@
+{{ define "paginate" }}
+  {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- if $posts -}}{{- .Store.Set "paginator" (.Paginate $posts) -}}{{- end -}}
+{{ end }}
+{{ define "main" }}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- if not $posts -}}
+  <main id="main">
+    <div class="empty-state">
+      <p class="kicker">Archive / 归档</p>
+      <h2>归档还是空的。</h2>
+      <p>发布第一篇文章后，这里会按年份自动整理。</p>
+      <p><a class="link-arrow" href="{{ "" | relURL }}">回到首页 <span aria-hidden="true">→</span></a></p>
+    </div>
+  </main>
+{{- else -}}
+{{- $paginator := .Store.Get "paginator" -}}
+{{- $newestYear := (index $posts 0).Date.Format "2006" -}}
+{{- $oldestYear := (index $posts (sub (len $posts) 1)).Date.Format "2006" -}}
+{{- $yearLabel := cond (eq $newestYear $oldestYear) $newestYear (printf "%s–%s" $oldestYear $newestYear) -}}
+<main id="main">
+  <div class="page-head">
+    <div>
+      <p class="kicker">Archive / {{ $yearLabel }}</p>
+      <h1 class="page-head__title">归档</h1>
+    </div>
+    <p class="page-head__note">按时间倒序排列，共 {{ len $posts }} 篇。旧文章不会被删除，只会被加上修订说明。</p>
+  </div>
+
+  <div class="archive">
+    {{- range $paginator.Pages.GroupByDate "2006" -}}
+      <section class="archive-year reveal">
+        <div class="archive-year__head">
+          <h2>{{ .Key }}</h2>
+          <span class="archive-year__count">本页 {{ len .Pages }} 篇</span>
+        </div>
+        <ol class="archive-list">
+          {{- range .Pages -}}
+            <li class="archive-row">
+              <a class="archive-row__link" href="{{ .RelPermalink }}">
+                <span class="archive-row__date">{{ .Date.Format "01 / 02" }}</span>
+                <span class="archive-row__title">{{ .Title }}</span>
+                <span class="archive-row__cat">{{ with .Params.categories }}{{ index . 0 }}{{ else }}{{ site.Params.defaultCategory | default "未分类" }}{{ end }}</span>
+                <span class="archive-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          {{- end -}}
+        </ol>
+      </section>
+    {{- end -}}
+  </div>
+  <div class="tax-listing__foot">
+    {{ partial "pager.html" $paginator }}
+  </div>
+</main>
+{{- end }}
+{{ end }}

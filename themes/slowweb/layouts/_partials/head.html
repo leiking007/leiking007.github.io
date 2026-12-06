@@ -1,0 +1,186 @@
+{{- $title := site.Title -}}
+{{- $description := site.Params.description -}}
+{{- $isArticle := and .IsPage (eq .Section "posts") -}}
+{{- $ogType := "website" -}}
+{{- $noindex := eq .Kind "404" -}}
+{{- if $isArticle -}}{{- $ogType = "article" -}}{{- end -}}
+
+{{- if .IsHome -}}
+  {{- $title = printf "%s — %s" site.Title (site.Params.tagline | default "记录代码、系统与日常问题") -}}
+{{- else if $noindex -}}
+  {{- $title = printf "页面未找到 — %s" site.Title -}}
+  {{- $description = "你访问的页面不存在，或已经被移动到别处。" -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- if eq .Data.Singular "category" -}}
+    {{- $title = printf "分类 — %s" site.Title -}}
+    {{- $description = "按主题划分的文章分类：设计、工程、城市与写作。" -}}
+  {{- else -}}
+    {{- $title = printf "标签 — %s" site.Title -}}
+    {{- $description = "比分类更细的文章线索，按文章数量排序。" -}}
+  {{- end -}}
+{{- else if eq .Kind "term" -}}
+  {{- if eq .Data.Singular "tag" -}}
+    {{- $title = printf "#%s — 标签 — %s" .Title site.Title -}}
+  {{- else -}}
+    {{- $title = printf "%s — 分类 — %s" .Title site.Title -}}
+  {{- end -}}
+  {{- $description = printf "%s 下的文章。" .Title -}}
+{{- else -}}
+  {{- $title = printf "%s — %s" .Title site.Title -}}
+  {{- with .Description -}}
+    {{- $description = . -}}
+  {{- else -}}
+    {{- if .IsPage -}}
+      {{- $meta := partialCached "post-meta.html" . .RelPermalink -}}
+      {{- $description = $meta.description -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $description -}}{{- $description = site.Params.description -}}{{- end -}}
+{{- $canonical := .Permalink -}}
+{{- if not $noindex -}}
+  {{- with .Store.Get "paginator" -}}{{- $canonical = .URL | absURL -}}{{- end -}}
+{{- end -}}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ site.Params.author }}">
+{{- if $noindex }}
+<meta name="robots" content="noindex, follow">
+{{- else }}
+<link rel="canonical" href="{{ $canonical }}">
+{{- with .Store.Get "paginator" }}
+  {{- if .HasPrev }}
+<link rel="prev" href="{{ .Prev.URL | absURL }}">
+  {{- end }}
+  {{- if .HasNext }}
+<link rel="next" href="{{ .Next.URL | absURL }}">
+  {{- end }}
+{{- end }}
+{{- $rssURL := "index.xml" | relURL -}}
+{{- with .OutputFormats.Get "RSS" -}}{{- $rssURL = .RelPermalink -}}{{- end -}}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ $rssURL }}">
+{{- end }}
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+
+{{- /* Open Graph / Twitter */}}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:locale" content="{{ replace (site.Language.LanguageCode | default "zh-CN") "-" "_" }}">
+{{- if not $noindex }}
+<meta property="og:url" content="{{ $canonical }}">
+{{- end }}
+{{- with site.Params.ogImage }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- end }}
+<meta name="twitter:card" content="{{ if site.Params.ogImage }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{- with site.Params.twitter }}
+<meta name="twitter:site" content="{{ . }}">
+{{- end }}
+{{- if $isArticle }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- with .Params.categories }}
+<meta property="article:section" content="{{ index . 0 }}">
+{{- end }}
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+<script>
+  (function () {
+    var t = 'light';
+    try {
+      t = localStorage.getItem('codenotes-theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+    } catch (e) {
+      try {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch (ignore) {}
+    }
+    document.documentElement.dataset.theme = t;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0c0c0e' : '#ffffff');
+  })();
+</script>
+
+{{- /* Chroma 语法高亮：仅在有代码块的页面加载 */ -}}
+{{- $hasCode := false -}}
+{{- if .IsPage -}}
+  {{- $_ := .Content -}}
+  {{- $hasCode = .Store.Get "hasCodeBlock" -}}
+  {{- if not $hasCode -}}{{- $hasCode = .HasShortcode "highlight" -}}{{- end -}}
+{{- end -}}
+{{- if $hasCode }}
+  {{- $chromaLight := resources.Get "css/chroma-light.css" -}}
+  {{- if hugo.IsProduction -}}{{- $chromaLight = $chromaLight | minify -}}{{- end -}}
+  {{- $chromaLight = $chromaLight | fingerprint "sha384" -}}
+  <link rel="stylesheet" href="{{ $chromaLight.RelPermalink }}" integrity="{{ $chromaLight.Data.Integrity }}">
+  {{- $chromaDarkSrc := resources.Get "css/chroma-dark.css" -}}
+  {{- $chromaDarkCSS := $chromaDarkSrc.Content
+    | replaceRE `\.chroma` `html[data-theme="dark"] .chroma`
+    | replaceRE `(/\* Background \*/ )\.bg` `${1}html[data-theme="dark"] .bg` -}}
+  {{- $chromaDark := resources.FromString "css/chroma-dark-scoped.css" $chromaDarkCSS -}}
+  {{- if hugo.IsProduction -}}{{- $chromaDark = $chromaDark | minify -}}{{- end -}}
+  {{- $chromaDark = $chromaDark | fingerprint "sha384" -}}
+  <link rel="stylesheet" href="{{ $chromaDark.RelPermalink }}" integrity="{{ $chromaDark.Data.Integrity }}">
+{{- end }}
+
+{{- $css := resources.Get "css/style.css" -}}
+{{- if hugo.IsProduction -}}{{- $css = $css | minify -}}{{- end -}}
+{{- $css = $css | fingerprint "sha384" -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{- /* 结构化数据 */ -}}
+{{- if not $noindex }}
+{{- $lang := site.Language.LanguageCode | default "zh-CN" -}}
+{{- $schema := dict -}}
+{{- if $isArticle -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $description
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" $lang
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" $canonical)
+    "author" (dict "@type" "Person" "name" (default site.Params.author .Params.author))
+    "publisher" (dict "@type" "Organization" "name" site.Title "logo" (dict "@type" "ImageObject" "url" ("favicon.svg" | absURL)))
+    "keywords" (delimit (default slice .Params.tags) ", ")
+  -}}
+{{- else if .IsHome -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" site.Title
+    "description" $description
+    "url" site.Home.Permalink
+    "inLanguage" $lang
+  -}}
+{{- else -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "WebPage"
+    "name" $title
+    "description" $description
+    "url" $canonical
+    "inLanguage" $lang
+    "isPartOf" (dict "@type" "WebSite" "name" site.Title "url" site.Home.Permalink)
+  -}}
+{{- end -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end }}

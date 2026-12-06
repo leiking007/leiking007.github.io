@@ -1,0 +1,6 @@
+{{- $paginator := . -}}
+{{- $offset := 0 -}}
+{{- range $paginator.Pagers -}}
+  {{- if lt .PageNumber $paginator.PageNumber -}}{{- $offset = add $offset .NumberOfElements -}}{{- end -}}
+{{- end -}}
+{{- return $offset -}}

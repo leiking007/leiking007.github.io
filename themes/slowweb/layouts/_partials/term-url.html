@@ -1,0 +1,8 @@
+{{- $plural := .plural -}}
+{{- $term := .term -}}
+{{- $path := printf "/%s/%s" $plural (urlize $term) -}}
+{{- with site.GetPage $path -}}
+  {{- .RelPermalink -}}
+{{- else -}}
+  {{- relURL (printf "%s/%s/" $plural (urlize $term)) -}}
+{{- end -}}

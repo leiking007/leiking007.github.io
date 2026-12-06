@@ -1,0 +1,28 @@
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="foot-brand" aria-hidden="true"><span>CODE</span><span>NOTES</span></div>
+    <div class="foot-col">
+      <h3>栏目</h3>
+      <ul>
+        <li><a href="{{ "" | relURL }}">全部文章</a></li>
+        <li><a href="{{ "categories/" | relURL }}">分类</a></li>
+        <li><a href="{{ "tags/" | relURL }}">标签</a></li>
+        <li><a href="{{ "archive/" | relURL }}">按年份归档</a></li>
+        <li><a href="{{ "index.xml" | relURL }}">RSS 订阅</a></li>
+        {{- with site.Params.email }}
+        <li><a href="mailto:{{ . }}">写信</a></li>
+        {{- end }}
+        <li><a href="{{ "about/" | relURL }}">关于本站</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>说明</h3>
+      <p>{{ site.Params.footerNote | safeHTML }}</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span data-year>{{ now.Format "2006" }}</span> {{ site.Title }}</span>
+    <span>Made with grid, type &amp; whitespace</span>
+    <span>{{ site.Params.location }}</span>
+  </div>
+</footer>

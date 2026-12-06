@@ -1,0 +1,12 @@
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-panel">
+    <div class="search-panel__head">
+      <label id="search-title" for="search-input">搜索</label>
+      <input id="search-input" type="search" placeholder="标题、标签或关键词…" autocomplete="off">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索">×</button>
+    </div>
+    <p class="search-panel__meta" id="search-count" aria-live="polite">最近更新</p>
+    <p class="search-panel__hint" aria-hidden="true">↑ ↓ 选择 · 回车打开 · Esc 关闭</p>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</dialog>

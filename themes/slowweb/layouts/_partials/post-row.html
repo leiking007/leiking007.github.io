@@ -1,0 +1,20 @@
+{{- $p := .page -}}
+{{- $num := .num -}}
+{{- $meta := partialCached "post-meta.html" $p $p.RelPermalink -}}
+<li class="post-row post-card" data-tags="{{ with $meta.tags }}{{ delimit . "|" }}{{ end }}" data-date="{{ $p.Date.Format "2006-01-02" }}">
+  <a class="post-card__link" href="{{ $p.RelPermalink }}">
+    <span class="post-card__top">
+      <span class="post-row__num post-card__num" aria-hidden="true">{{ printf "%02d" $num }}</span>
+      <span class="post-card__cat">{{ $meta.category }}</span>
+    </span>
+    <span class="post-card__title">{{ $p.Title }}</span>
+    {{- with $meta.description }}
+    <span class="post-card__excerpt">{{ . | truncate 78 }}</span>
+    {{- end }}
+    <span class="post-card__foot">
+      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+      <span>{{ $meta.readTime }} 分钟</span>
+      <span class="post-card__arrow" aria-hidden="true">↗</span>
+    </span>
+  </a>
+</li>

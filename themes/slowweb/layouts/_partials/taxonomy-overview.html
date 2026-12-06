@@ -1,0 +1,51 @@
+{{- $isTag := eq .Data.Singular "tag" -}}
+{{- $terms := .Data.Terms.ByCount -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+<main id="main">
+  <div class="page-head">
+    <div>
+      <p class="kicker">{{ if $isTag }}Tags / 标签{{ else }}Categories / 分类{{ end }}</p>
+      <h1 class="page-head__title">{{ if $isTag }}标签{{ else }}分类{{ end }}</h1>
+    </div>
+    <p class="page-head__note">
+      {{- if $isTag -}}
+        共 {{ len $terms }} 个标签 · {{ len $posts }} 篇文章。按文章数量排序，数字表示该标签下的文章篇数。
+      {{- else -}}
+        共 {{ len $terms }} 个分类 · {{ len $posts }} 篇文章。每个分类都有自己的列表与分页。
+      {{- end -}}
+    </p>
+  </div>
+
+  {{- if $isTag -}}
+    <div class="tag-tools">
+      <label class="visually-hidden" for="tag-filter">筛选标签</label>
+      <input id="tag-filter" type="search" placeholder="筛选标签…" autocomplete="off" data-tag-filter>
+      <p class="tag-tools__meta" data-tag-meta role="status" aria-live="polite">{{ len $terms }} 个标签</p>
+    </div>
+    <ul class="tag-cloud" data-tags>
+      {{- range $terms -}}
+        <li data-tag-item data-name="{{ .Page.Title }}">
+          <a class="tag-chip{{ if gt .Count 1 }} tag-chip--lg{{ end }}" href="{{ .Page.RelPermalink }}" aria-label="{{ .Page.Title }}，{{ .Count }} 篇文章">
+            <span class="tag-chip__hash" aria-hidden="true">#</span>{{ .Page.Title }}<span class="tag-chip__count" aria-hidden="true">{{ .Count }}</span>
+          </a>
+        </li>
+      {{- end -}}
+      <li class="tag-empty" data-tag-empty hidden>没有匹配的标签。试试「排版」「离线」或「城市」。</li>
+    </ul>
+  {{- else -}}
+    <div class="tax-grid">
+      {{- range $terms -}}
+        {{- $latest := "" -}}
+        {{- with .Page.Pages.ByDate.Reverse -}}{{- $latest = (index . 0).Title -}}{{- end -}}
+        <article class="tax-card reveal">
+          <a class="tax-card__link" href="{{ .Page.RelPermalink }}">
+            <span class="tax-card__count">{{ printf "%02d" .Count }} 篇</span>
+            <h2 class="tax-card__name">{{ .Page.Title }}</h2>
+            <p class="tax-card__latest">最新：{{ $latest | default "暂无文章" }}</p>
+            <span class="tax-card__arrow" aria-hidden="true">浏览分类 →</span>
+          </a>
+        </article>
+      {{- end -}}
+    </div>
+  {{- end -}}
+</main>

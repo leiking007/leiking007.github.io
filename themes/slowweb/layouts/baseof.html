@@ -1,0 +1,20 @@
+{{- /* 先初始化分页，head 中的 canonical / prev / next 才能拿到真实页码。 */ -}}
+{{- block "paginate" . -}}{{- end -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default site.Language.Lang | default "zh-CN" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body data-page="{{ .Kind }}" data-search-index="{{ "index.json" | relURL }}">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  {{ partial "header.html" . }}
+
+  {{ block "main" . }}{{ end }}
+
+  {{ partial "footer.html" . }}
+  {{ partial "search.html" . }}
+
+  {{ partial "scripts.html" . }}
+</body>
+</html>

@@ -1,0 +1,36 @@
+{{- $kind := .Kind -}}
+{{- $singular := "" -}}
+{{- with .Data.Singular -}}{{- $singular = . -}}{{- end -}}
+{{- $isCategory := or (and (eq $kind "taxonomy") (eq $singular "category")) (and (eq $kind "term") (eq $singular "category")) -}}
+{{- $isTag := or (and (eq $kind "taxonomy") (eq $singular "tag")) (and (eq $kind "term") (eq $singular "tag")) -}}
+{{- $weekdays := slice "日" "一" "二" "三" "四" "五" "六" -}}
+<header class="site-head">
+  <div class="utility">
+    <div class="utility__left">
+      <span data-today>{{ now.Format "2006.01.02" }} 星期{{ index $weekdays (int now.Weekday) }}</span>
+    </div>
+    <div class="utility__actions">
+      <button class="icon-btn" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+        <span aria-hidden="true">⌕</span> 搜索 <kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换为深色模式" aria-pressed="false">
+        <span aria-hidden="true" data-theme-icon>◐</span><span data-theme-label>夜间</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <a class="brand" href="{{ "" | relURL }}" aria-label="{{ site.Title }}首页">
+      <span class="brand__mark" aria-hidden="true">{{ site.Params.brandMark | default "·" }}</span>
+      <span class="brand__word">{{ site.Title }}<em>{{ site.Params.brandEn | default "CODE NOTES" }}</em></span>
+    </a>
+    <p class="masthead__note">{{ site.Params.mastheadNote | safeHTML }}</p>
+    <nav class="nav" aria-label="主导航">
+      <a href="{{ "" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>首页</a>
+      <a href="{{ "categories/" | relURL }}"{{ if $isCategory }} aria-current="page"{{ end }}>分类</a>
+      <a href="{{ "tags/" | relURL }}"{{ if $isTag }} aria-current="page"{{ end }}>标签</a>
+      <a href="{{ "archive/" | relURL }}"{{ if eq .Layout "archive" }} aria-current="page"{{ end }}>归档</a>
+      <a href="{{ "about/" | relURL }}"{{ if eq .Layout "about" }} aria-current="page"{{ end }}>关于</a>
+    </nav>
+  </div>
+</header>
