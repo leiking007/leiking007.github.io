@@ -28,7 +28,11 @@ body {
     font-size: 18px;
     line-height: 1.6;
     word-break: break-word;
-    background: var(--theme);
+    background-color: var(--theme);
+    background-image:
+        radial-gradient(1100px 460px at 12% -8%, var(--glow-1), transparent 70%),
+        radial-gradient(900px 400px at 92% -4%, var(--glow-2), transparent 70%);
+    background-repeat: no-repeat;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 

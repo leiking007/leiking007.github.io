@@ -23,9 +23,8 @@
 {{- if .IsHome }}
 {{ with site.Params.keywords -}}<meta name="keywords" content="{{- range $i, $e := . }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}">{{ end }}
 {{- else }}
-<meta name="keywords" content="{{ if .Params.keywords -}}
-    {{- range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
-    {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
+{{- $keywords := .Params.keywords | default .Params.tags }}
+<meta name="keywords" content="{{ range $i, $e := $keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}">
 {{- end }}
 <meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
     {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
@@ -82,8 +81,8 @@
 <link rel="icon" href="{{ site.Params.assets.favicon | default "favicon.ico" | relLangURL }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ site.Params.assets.favicon16x16 | default "favicon-16x16.png" | relLangURL }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ site.Params.assets.favicon32x32 | default "favicon-32x32.png" | relLangURL }}">
-<meta name="theme-color" content="{{ site.Params.assets.theme_color | default "#2e2e33" }}">
-<meta name="msapplication-TileColor" content="{{ site.Params.assets.msapplication_TileColor | default "#2e2e33" }}">
+<meta name="theme-color" content="{{ site.Params.assets.theme_color | default "#f5f7fb" }}">
+<meta name="msapplication-TileColor" content="{{ site.Params.assets.msapplication_TileColor | default "#3b5bdb" }}">
 
 {{- /* RSS 与多语言 alternate 链接 */ -}}
 {{ range .AlternativeOutputFormats -}}
@@ -106,20 +105,33 @@
     <style>
         @media (prefers-color-scheme: dark) {
             :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --code-block-bg: #0d1117;
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
+                --theme: #0e1117;
+                --entry: #171c26;
+                --primary: #e6ebf3;
+                --secondary: #949fb3;
+                --tertiary: #2d3545;
+                --content: #c9d1de;
+                --code-block-bg: #0b0f16;
+                --code-bg: #1c2330;
+                --border: #242c3a;
+                --accent: #8ea2ff;
+                --accent-hover: #a8b6ff;
+                --accent-2: #b197fc;
+                --accent-soft: rgba(142, 162, 255, 0.14);
+                --accent-border: rgba(142, 162, 255, 0.34);
+                --accent-contrast: #0e1117;
+                --accent-gradient: linear-gradient(135deg, #8ea2ff 0%, #b197fc 100%);
+                --header-bg: rgba(14, 17, 23, 0.72);
+                --glow-1: rgba(99, 102, 241, 0.16);
+                --glow-2: rgba(45, 212, 191, 0.07);
+                --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+                --shadow-md: 0 10px 32px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.25);
+                --selection-bg: rgba(142, 162, 255, 0.28);
                 color-scheme: dark;
             }
 
             .list {
-                background: var(--theme);
+                background: transparent;
             }
 
             .toc {

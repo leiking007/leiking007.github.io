@@ -1,0 +1,9 @@
+{{- /*
+  渲染页面正文：默认给标题追加悬停锚点，
+  disableAnchoredHeadings 为 true 时保留原始 HTML。
+*/ -}}
+{{- $content := .Content -}}
+{{- if not (.Param "disableAnchoredHeadings") -}}
+  {{- $content = partial "anchored-headings.html" $content -}}
+{{- end -}}
+{{- return $content -}}

@@ -41,6 +41,19 @@
         font-size: 30px;
     }
 
+    .home-info .entry-header h1 {
+        font-size: 27px;
+    }
+
+    .home-info.first-entry {
+        padding: calc(var(--gap) * 1.1) var(--gap);
+    }
+
+    .menu a {
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+
     /* archive */
     .archive-month {
         flex-direction: column;
@@ -86,6 +99,23 @@
     .top-link,
     .searchResults .focus,
     .searchResults li:active {
+        transform: none;
+    }
+
+    .post-entry,
+    .category-card,
+    .archive-entry,
+    .pagination a,
+    .home-more a {
+        transition: none;
+    }
+
+    .post-entry:hover,
+    .post-entry:focus-within,
+    .category-card:hover,
+    .archive-entry:hover,
+    .pagination a:hover,
+    .home-more a:hover {
         transform: none;
     }
 }

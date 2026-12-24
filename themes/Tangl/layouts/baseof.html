@@ -11,24 +11,18 @@
 
 <!DOCTYPE html>
 {{- $theme := site.Params.defaultTheme | default "auto" }}
-{{- if eq $theme "dark" }}
-<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="dark">
-{{- else if eq $theme "light" }}
-<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="light">
-{{- else }}
-<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="auto">
+{{- if not (in (slice "dark" "light") $theme) }}
+  {{- $theme = "auto" }}
 {{- end }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="{{ $theme }}">
 
 <head>
     {{- partial "head.html" . }}
 </head>
 
 {{- /* 列表类页面统一加 .list，用于列表背景色与返回顶部按钮偏移 */ -}}
-{{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
-<body class="list" id="top">
-{{- else }}
-<body id="top">
-{{- end }}
+{{- $isListPage := or (ne .Kind `page`) (eq .Layout `archives`) (eq .Layout `search`) }}
+<body{{ if $isListPage }} class="list"{{ end }} id="top">
     {{ partialCached "header.html" . .Page -}}
     <main class="main">
         {{- block "main" . }}{{ end }}

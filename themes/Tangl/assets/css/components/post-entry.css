@@ -50,14 +50,41 @@
     padding: var(--gap);
     background: var(--entry);
     border-radius: var(--radius);
-    transition: transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
     border: 1px solid var(--border);
+}
+
+.post-entry::before {
+    content: "";
+    position: absolute;
+    inset: 14px auto 14px 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--accent-gradient);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
 }
 
 .post-entry:hover,
 .post-entry:focus-within {
-    transform: translateY(-2px);
-    border-color: var(--tertiary);
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-md);
+}
+
+.post-entry:hover::before,
+.post-entry:focus-within::before {
+    opacity: 1;
+}
+
+.post-entry:hover .entry-header h2 {
+    color: var(--accent);
+}
+
+.post-entry .entry-header h2 {
+    transition: color 0.2s ease;
 }
 
 .tag-entry .entry-cover {
@@ -121,6 +148,7 @@
     border-radius: var(--radius);
     width: 100%;
     height: auto;
+    box-shadow: var(--shadow-sm);
 }
 
 .entry-cover a {
@@ -132,8 +160,48 @@
 
 /* 首页欢迎区：收紧留白，避免与列表之间出现大片空白 */
 .home-info.first-entry {
+    position: relative;
     min-height: auto;
     margin-bottom: calc(var(--gap) * 1.5);
+    padding: calc(var(--gap) * 1.4) calc(var(--gap) * 1.3);
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, var(--accent-soft), transparent 58%),
+        var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+.home-info.first-entry::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -70px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 68%);
+    pointer-events: none;
+}
+
+.home-info .entry-header,
+.home-info .entry-content,
+.home-info .entry-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.home-info .entry-header h1 {
+    font-size: 34px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+}
+
+.home-info .entry-content {
+    color: var(--secondary);
+    font-size: 16px;
+    line-height: 1.7;
 }
 
 /* 首页区块标题 */
@@ -148,12 +216,16 @@
     color: var(--primary);
 }
 
+.home-section-title .lucide {
+    color: var(--accent);
+}
+
 /* 右侧延伸细线 */
 .home-section-title::after {
     content: "";
     flex: 1;
     height: 1px;
-    background: var(--border);
+    background: linear-gradient(to right, var(--border), transparent);
 }
 
 /* ===== 首页“查看全部”入口 ===== */
@@ -167,18 +239,21 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 16px;
-    color: var(--secondary);
+    padding: 8px 18px;
+    color: var(--accent);
     font-size: 14px;
+    font-weight: 500;
     line-height: 1.4;
     text-decoration: none;
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: color 0.15s ease, border-color 0.15s ease;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 999px;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
 }
 
 .home-more a:hover {
-    color: var(--primary);
-    border-color: var(--primary);
+    color: var(--accent-contrast);
+    background: var(--accent-gradient);
+    border-color: transparent;
+    transform: translateY(-1px);
 }

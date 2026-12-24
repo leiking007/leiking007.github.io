@@ -1,12 +1,12 @@
 {{- define "main" }}
 
 {{- /* 首页开启 profileMode 时使用个人资料页，否则渲染普通文章列表 */ -}}
-{{- if (and site.Params.profileMode.enabled .IsHome) }}
+{{- if and site.Params.profileMode.enabled .IsHome }}
 {{- partial "index-profile.html" . }}
-{{- else }} {{/* if not profileMode */}}
+{{- else }}
 
 {{- /* 列表页标题区（分类、标签、分区等） */ -}}
-{{- if not .IsHome | and .Title }}
+{{- if and (not .IsHome) .Title }}
 {{- $termIcon := index (dict "tags" "tag" "categories" "folder") .Type }}
 {{- $showRss := and (or (eq .Kind "term") (eq .Kind "section")) (.Param "ShowRssButtonInSectionTermList") }}
 {{- partial "page-header.html" (dict "ctx" . "icon" $termIcon "breadcrumbs" true "rss" $showRss) }}
@@ -15,19 +15,18 @@
 {{- /* 列表页自身的 Markdown 内容（_index.md） */ -}}
 {{- if .Content }}
 <div class="post-content md-content">
-  {{- if not (.Param "disableAnchoredHeadings") }}
-  {{- partial "anchored-headings.html" .Content -}}
-  {{- else }}{{ .Content }}{{ end }}
+  {{- partial "render-content.html" . }}
 </div>
 {{- end }}
 
-{{- /* 待渲染页面：普通列表取子页面，首页只取 mainSections 且排除 hiddenInHomeList */ -}}
+{{- /* 待渲染页面：普通列表取子页面，首页只展示最近 5 篇 mainSections 文章 */ -}}
+{{- $homePageLimit := 5 }}
 {{- $pages := union .RegularPages .Sections }}
 
 {{- if .IsHome }}
 {{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
-{{- $pages = first 5 $pages }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- $pages = first $homePageLimit $pages }}
 {{- end }}
 
 {{- $paginator := .Paginate $pages }}
@@ -42,18 +41,16 @@
 {{- end }}
 
 {{- $term := .Data.Term }}
-{{- /* 卡片样式：首页第一篇可突出显示，标签页使用紧凑样式 */ -}}
+{{- /* 首页第一篇可突出显示，用户偏好独立卡片或标签页则使用紧凑样式 */ -}}
+{{- $userPreferred := or site.Params.disableSpecial1stPost site.Params.homeInfoParams }}
+{{- $showFeaturedFirst := and .IsHome (eq $paginator.PageNumber 1) (not $userPreferred) }}
 {{- range $index, $page := $paginator.Pages }}
-
 {{- $class := "post-entry" }}
-
-{{- $user_preferred := or site.Params.disableSpecial1stPost site.Params.homeInfoParams }}
-{{- if (and $.IsHome (eq $paginator.PageNumber 1) (eq $index 0) (not $user_preferred)) }}
+{{- if and $showFeaturedFirst (eq $index 0) }}
 {{- $class = "first-entry" }}
 {{- else if $term }}
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
-
 {{- partial "post-entry.html" (dict "page" . "class" $class) }}
 {{- end }}
 
@@ -90,4 +87,4 @@
 
 {{- end }}{{/* end profileMode */}}
 
-{{- end }}{{- /* end main */ -}}
+{{- end }}{{/* end main */}}

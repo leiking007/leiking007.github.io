@@ -27,14 +27,10 @@
   <meta name="twitter:description" content="{{ trim . "\n\r\t " }}">
 {{- end }}
 
-{{- $twitterSite := "" }}
 {{- with site.Params.social }}
   {{- if reflect.IsMap . }}
     {{- with .twitter }}
-      {{- $content := . }}
-      {{- if not (strings.HasPrefix . "@") }}
-        {{- $content = printf "@%v" . }}
-      {{- end }}
+      {{- $content := cond (strings.HasPrefix . "@") . (printf "@%v" .) }}
       <meta name="twitter:site" content="{{ $content }}">
     {{- end }}
   {{- end }}

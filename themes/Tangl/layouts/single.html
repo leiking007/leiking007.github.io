@@ -1,7 +1,11 @@
 {{- define "main" }}
 
+{{- /* 仅当开启 ShowToc 且正文确实存在标题时启用右侧目录 */ -}}
+{{- $headers := findRE "<h[1-6].*?>(.|\n)+?</h[1-6]>" .Content -}}
+{{- $hasToc := and (.Param "ShowToc") (gt (len $headers) 0) -}}
+
 {{- /* 两栏布局：正文 + 右侧固定目录（宽度足够时） */ -}}
-<div class="post-layout" data-section="{{ .Section }}">
+<div class="post-layout{{ if not $hasToc }} post-layout--no-toc{{ end }}" data-section="{{ .Section }}">
 <article class="post-single">
   <header class="post-header">
     {{- /* 面包屑由 ShowBreadCrumbs 控制 */ -}}
@@ -61,9 +65,7 @@
   {{- /* 文章正文；disableAnchoredHeadings 可关闭标题锚点 */ -}}
   {{- if .Content }}
   <div class="post-content md-content">
-    {{- if not (.Param "disableAnchoredHeadings") }}
-    {{- partial "anchored-headings.html" .Content -}}
-    {{- else }}{{ .Content }}{{ end }}
+    {{- partial "render-content.html" . }}
   </div>
   {{- end }}
 
@@ -90,16 +92,13 @@
 </article>
 
 {{- /* 右侧目录：仅当正文存在标题时输出，内容使用 Hugo 内置 TableOfContents */ -}}
-{{- if (.Param "ShowToc") }}
-{{- $headers := findRE "<h[1-6].*?>(.|\n)+?</h[1-6]>" .Content -}}
-{{- if ge (len $headers) 1 }}
+{{- if $hasToc }}
 <aside class="post-toc-side">
   <div class="post-toc-sticky">
     <p class="post-toc-title">{{ partial "icon.html" (dict "name" "list-tree" "size" 15) }}{{ i18n "toc" | default "目录" }}</p>
     {{- .TableOfContents -}}
   </div>
 </aside>
-{{- end }}
 {{- end }}
 </div>
 

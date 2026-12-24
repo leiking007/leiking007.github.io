@@ -1,4 +1,67 @@
 {{- define "main" }}
-{{- /* 404 页只显示大号数字，返回链接由导航提供 */}}
-<div class="not-found">404</div>
-{{- end }}{{/* end main */ -}}
+{{- $gameScript := resources.Get "js/cat-game.js" | minify -}}
+{{- if not site.Params.assets.disableFingerprinting -}}
+  {{- $gameScript = $gameScript | fingerprint -}}
+{{- end -}}
+<section class="cat-game" id="cat-game" aria-label="围住小猫小游戏">
+    <header class="cat-game-intro">
+        <p class="cat-game-eyebrow">404 · PAGE NOT FOUND</p>
+        <h1 class="cat-game-title">哎呀，页面被小猫叼走了</h1>
+        <p class="cat-game-desc">先别急着走，来局「围住小猫」吧。点击六边形格子放下爪印路障，在小猫跑到棋盘边缘前把它围住。</p>
+    </header>
+
+    <div class="cat-game-panel">
+        <div class="cat-game-topbar">
+            <div class="cat-game-status-wrap">
+                <span class="cat-game-dot" aria-hidden="true"></span>
+                <p class="cat-game-status" id="cat-game-status" role="status" aria-live="polite">轮到你了：点击格子封住小猫的去路</p>
+            </div>
+            <div class="cat-game-meta">
+                <span class="cat-game-moves">步数 <strong id="cat-game-moves">0</strong></span>
+                <button type="button" class="cat-game-reset" id="cat-game-reset">↻ 重开一局</button>
+            </div>
+        </div>
+
+        <div class="cat-game-stage">
+            <canvas
+                id="cat-game-canvas"
+                class="cat-game-canvas"
+                width="720"
+                height="720"
+                aria-label="围住小猫棋盘：点击空白格子放置路障"
+            ></canvas>
+            <div class="cat-game-overlay" id="cat-game-overlay" hidden>
+                <div class="cat-game-result" role="status" aria-live="assertive">
+                    <span class="cat-game-result-emoji" id="cat-game-result-emoji" aria-hidden="true">🎉</span>
+                    <h2 class="cat-game-result-title" id="cat-game-result-title"></h2>
+                    <p class="cat-game-result-text" id="cat-game-result-text"></p>
+                    <button type="button" class="cat-game-play-again" id="cat-game-play-again">再围一次</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cat-game-footer">
+            <div class="cat-game-difficulty" role="group" aria-label="小猫模式">
+                <span>小猫模式</span>
+                <button type="button" class="cat-game-mode" data-mode="easy" aria-pressed="false">佛系</button>
+                <button type="button" class="cat-game-mode is-active" data-mode="normal" aria-pressed="true">正常</button>
+                <button type="button" class="cat-game-mode" data-mode="hard" aria-pressed="false">机灵</button>
+            </div>
+            <a class="cat-game-home" href="{{ "/" | relLangURL }}">返回首页 →</a>
+        </div>
+    </div>
+
+    <noscript>
+        <p class="cat-game-noscript">需要启用 JavaScript 才能玩这个 404 小游戏。</p>
+    </noscript>
+
+    <script
+        defer
+        src="{{ $gameScript.RelPermalink }}"
+        {{- if not site.Params.assets.disableFingerprinting }}
+        integrity="{{ $gameScript.Data.Integrity }}"
+        {{- end }}
+        crossorigin="anonymous"
+    ></script>
+</section>
+{{- end }}
