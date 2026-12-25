@@ -464,6 +464,140 @@ function initTagPosts() {
     activate(query.get('tag'), Number.parseInt(query.get('page'), 10) || 1);
 }
 
+/* ==================== 网址导航页 ==================== */
+
+function initNavPage() {
+    const root = document.getElementById('nav-page');
+    if (!root) return;
+
+    const searchInput = document.getElementById('navSearch');
+    const clearButton = document.getElementById('navSearchClear');
+    const status = document.getElementById('navStatus');
+    const emptyState = document.getElementById('navEmpty');
+    const resetButton = document.getElementById('navReset');
+    const filterButtons = Array.from(root.querySelectorAll('.nav-filter'));
+    const groups = Array.from(root.querySelectorAll('.nav-group'));
+    if (!groups.length) return;
+
+    const groupCards = new Map(
+        groups.map((group) => [group, Array.from(group.querySelectorAll('.nav-card'))])
+    );
+    const total = Array.from(groupCards.values()).reduce((sum, cards) => sum + cards.length, 0);
+    const state = { query: '', group: 'all' };
+
+    const formatLabel = (template, values) =>
+        Object.entries(values).reduce(
+            (text, [key, value]) => text.replace(`{${key}}`, String(value)),
+            template
+        );
+
+    // 图标加载失败时移除图片，露出底层由站点名称生成的首字占位。
+    root.querySelectorAll('.nav-card-icon img').forEach((image) => {
+        const removeImage = () => image.remove();
+        if (image.complete && image.naturalWidth === 0) {
+            removeImage();
+        } else {
+            image.addEventListener('error', removeImage, { once: true });
+        }
+    });
+
+    const applyFilters = () => {
+        const tokens = state.query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+        let visibleCount = 0;
+
+        groups.forEach((group) => {
+            const groupVisible = state.group === 'all' || group.dataset.navGroup === state.group;
+            let groupCount = 0;
+
+            (groupCards.get(group) || []).forEach((card) => {
+                const haystack = card.dataset.navSearch || '';
+                const matches = groupVisible && tokens.every((token) => haystack.includes(token));
+                card.hidden = !matches;
+                if (matches) {
+                    groupCount += 1;
+                    visibleCount += 1;
+                }
+            });
+
+            group.hidden = groupCount === 0;
+        });
+
+        filterButtons.forEach((button) => {
+            const isActive = button.dataset.navFilter === state.group;
+            button.classList.toggle('is-active', isActive);
+            button.setAttribute('aria-pressed', String(isActive));
+        });
+
+        if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+        }
+
+        if (status) {
+            const isFiltered = tokens.length > 0 || state.group !== 'all';
+            if (visibleCount === 0 && isFiltered) {
+                status.textContent = labels.navEmpty || '';
+            } else if (isFiltered) {
+                status.textContent = formatLabel(labels.navFiltered || '显示 {shown} / {total} 个站点', {
+                    shown: visibleCount,
+                    total,
+                });
+            } else {
+                status.textContent = formatLabel(labels.navTotal || '共 {n} 个站点', { n: total });
+            }
+        }
+    };
+
+    if (searchInput) {
+        let composing = false;
+        const syncQuery = () => {
+            state.query = searchInput.value;
+            if (clearButton) clearButton.hidden = searchInput.value.length === 0;
+            applyFilters();
+        };
+
+        searchInput.addEventListener('compositionstart', () => {
+            composing = true;
+        });
+        searchInput.addEventListener('compositionend', () => {
+            composing = false;
+            syncQuery();
+        });
+        searchInput.addEventListener('input', () => {
+            if (!composing) syncQuery();
+        });
+        searchInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && searchInput.value) {
+                event.preventDefault();
+                searchInput.value = '';
+                syncQuery();
+            }
+        });
+
+        clearButton?.addEventListener('click', () => {
+            searchInput.value = '';
+            syncQuery();
+            searchInput.focus();
+        });
+    }
+
+    filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            state.group = button.dataset.navFilter || 'all';
+            applyFilters();
+        });
+    });
+
+    resetButton?.addEventListener('click', () => {
+        state.query = '';
+        state.group = 'all';
+        if (searchInput) searchInput.value = '';
+        if (clearButton) clearButton.hidden = true;
+        applyFilters();
+    });
+
+    applyFilters();
+}
+
 /* ==================== 初始化 ==================== */
 
 initStickyHeader();
@@ -478,3 +612,4 @@ initTableWrappers();
 initCollapsibleCodeBlocks();
 initCodeCopyButtons();
 initTagPosts();
+initNavPage();

@@ -14,6 +14,9 @@
     "copied" (i18n "code_copied" | default "copied!")
     "expand" "展开代码"
     "collapse" "收起代码"
+    "navTotal" "共 {n} 个站点"
+    "navFiltered" "显示 {shown} / {total} 个站点"
+    "navEmpty" "当前筛选条件下没有匹配的站点"
   )
 -}}
 {{- $js := resources.Get "js/app.js" | js.Build (dict "params" $params) | minify -}}

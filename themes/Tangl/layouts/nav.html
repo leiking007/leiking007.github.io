@@ -1,0 +1,112 @@
+{{- /*
+  网址导航页：
+    读取 data/nav.yaml 的 groups，按分组展示站点卡片。
+    支持顶部关键词搜索与分组筛选（由 app.js 的 initNavPage 接管）。
+*/ -}}
+{{- define "main" }}
+
+{{- $data := hugo.Data.nav | default dict -}}
+{{- $groups := $data.groups | default (slice) -}}
+{{- $total := 0 -}}
+{{- range $groups -}}
+  {{- $total = add $total (len (.links | default slice)) -}}
+{{- end -}}
+
+{{- partial "page-header.html" (dict "ctx" . "icon" (.Param "titleIcon" | default "compass") "description" "text") }}
+
+{{- with .Content }}
+<div class="nav-intro md-content">{{ . }}</div>
+{{- end }}
+
+{{- if $groups }}
+<div id="nav-page" class="nav-page">
+  <div class="nav-toolbar">
+    <div class="nav-search">
+      {{ partial "icon.html" (dict "name" "search" "size" 16) }}
+      <input id="navSearch" type="search" placeholder="{{ .Params.placeholder | default "搜索站点名称、描述或网址…" }}"
+        aria-label="搜索站点" autocomplete="off" maxlength="64">
+      <button type="button" id="navSearchClear" class="nav-search-clear" hidden aria-label="清空搜索">
+        {{ partial "icon.html" (dict "name" "x" "size" 15) }}
+      </button>
+    </div>
+    <div class="nav-filters" role="group" aria-label="站点分类">
+      <button type="button" class="nav-filter is-active" data-nav-filter="all" aria-pressed="true">
+        {{ partial "icon.html" (dict "name" "list-tree" "size" 14) }}
+        <span>全部</span>
+        <span class="nav-filter-count">{{ $total }}</span>
+      </button>
+      {{- range $gi, $group := $groups }}
+      {{- $gcount := len ($group.links | default slice) }}
+      <button type="button" class="nav-filter" data-nav-filter="group-{{ $gi }}" aria-pressed="false">
+        {{- with $group.icon }}{{ partial "icon.html" (dict "name" . "size" 14) }}{{ end }}
+        <span>{{ $group.name }}</span>
+        <span class="nav-filter-count">{{ $gcount }}</span>
+      </button>
+      {{- end }}
+    </div>
+    <p id="navStatus" class="nav-status" role="status" aria-live="polite">共 {{ $total }} 个站点</p>
+  </div>
+
+  <div class="nav-groups">
+    {{- range $gi, $group := $groups }}
+    {{- $links := $group.links | default slice }}
+    {{- if $links }}
+    <section class="nav-group" data-nav-group="group-{{ $gi }}" aria-labelledby="nav-group-title-{{ $gi }}">
+      <header class="nav-group-header">
+        <h2 class="nav-group-title" id="nav-group-title-{{ $gi }}">
+          {{- with $group.icon }}<span class="nav-group-icon">{{ partial "icon.html" (dict "name" . "size" 16) }}</span>{{ end }}
+          <span>{{ $group.name }}</span>
+        </h2>
+        {{- with $group.description }}<p class="nav-group-desc">{{ . }}</p>{{ end }}
+        <span class="nav-group-count">{{ len $links }} 个站点</span>
+      </header>
+      <ul class="nav-grid">
+        {{- range $link := $links }}
+        {{- $url := $link.url | default "#" }}
+        {{- $parsed := urls.Parse $url }}
+        {{- $name := $link.name | default ($parsed.Hostname | default $url) }}
+        {{- $host := strings.TrimPrefix "www." ($parsed.Hostname | default "") }}
+        {{- $initial := substr (strings.TrimSpace $name) 0 1 | upper }}
+        {{- $searchText := printf "%s %s %s %s" $name ($link.description | default "") $url $host | lower }}
+        {{- $isExternal := or (hasPrefix $url "http://") (hasPrefix $url "https://") }}
+        <li class="nav-card" data-nav-item data-nav-search="{{ $searchText }}">
+          <a class="nav-card-link" href="{{ $url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+            <span class="nav-card-icon" aria-hidden="true">
+              <span class="nav-card-initial">{{ $initial }}</span>
+              {{- with $link.icon }}
+                {{- if or (hasPrefix . "http://") (hasPrefix . "https://") (hasPrefix . "/") }}
+              <img src="{{ . }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                {{- else }}
+              <span class="nav-card-emoji">{{ . }}</span>
+                {{- end }}
+              {{- end }}
+            </span>
+            <span class="nav-card-main">
+              <span class="nav-card-name">{{ $name }}</span>
+              {{- with $link.description }}<span class="nav-card-desc">{{ . }}</span>{{ end }}
+              {{- with $host }}<span class="nav-card-host">{{ . }}</span>{{ end }}
+            </span>
+            {{ partial "icon.html" (dict "name" "external-link" "size" 13 "class" "nav-card-arrow") }}
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+    {{- end }}
+  </div>
+
+  <div id="navEmpty" class="nav-empty" hidden>
+    <span class="nav-empty-icon">{{ partial "icon.html" (dict "name" "search" "size" 22) }}</span>
+    <p>没有找到匹配的站点，换个关键词试试吧。</p>
+    <button type="button" id="navReset" class="nav-empty-reset">重置筛选</button>
+  </div>
+</div>
+{{- else }}
+<div class="nav-empty">
+  <span class="nav-empty-icon">{{ partial "icon.html" (dict "name" "compass" "size" 22) }}</span>
+  <p>还没有配置站点，请在 <code>data/nav.yaml</code> 中添加分组与站点链接。</p>
+</div>
+{{- end }}
+
+{{- end }}{{/* end main */}}

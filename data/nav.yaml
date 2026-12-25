@@ -1,0 +1,206 @@
+
+# 网址导航数据：按分组维护，页面会自动读取并渲染。
+# 字段说明：
+#   groups[].name         分组名称
+#   groups[].icon         分组图标，使用 themes/Tangl/layouts/_partials/icon.html 中已定义的 Lucide 图标名
+#   groups[].description  分组说明（可选）
+#   groups[].links[]      站点列表
+#     name        站点名称（必填）
+#     url         站点地址（必填）
+#     description 站点简介（可选）
+#     icon        站点图标（可选）：图片地址（https:// 或 / 开头）或 emoji；不填或加载失败时显示首字
+groups:
+  - name: 开发社区
+    icon: code
+    description: 技术交流、问答与开源协作
+    links:
+      - name: GitHub
+        url: https://github.com/
+        description: 全球最大的代码托管与开源协作平台
+      - name: Gitee 码云
+        url: https://gitee.com/
+        description: 国内代码托管与开源项目仓库
+      - name: 掘金
+        url: https://juejin.cn/
+        description: 中文技术博客与开发者社区
+      - name: 博客园
+        url: https://www.cnblogs.com/
+        description: 老牌中文程序员技术社区
+      - name: SegmentFault 思否
+        url: https://segmentfault.com/
+        description: 中文技术问答与专栏社区
+      - name: Stack Overflow
+        url: https://stackoverflow.com/
+        description: 全球最大程序员问答站点
+
+  - name: 技术文档
+    icon: book-open
+    description: 官方文档与权威参考手册
+    links:
+      - name: Vue.js
+        url: https://cn.vuejs.org/
+        description: 渐进式 JavaScript 框架中文文档
+      - name: MDN Web Docs
+        url: https://developer.mozilla.org/zh-CN/
+        description: Web 标准与前端 API 权威手册
+      - name: React
+        url: https://react.dev/
+        description: React 官方文档与教程
+      - name: Node.js
+        url: https://nodejs.org/
+        description: Node.js 官方文档与版本下载
+      - name: Python
+        url: https://www.python.org/
+        description: Python 官方站与文档入口
+      - name: Vite
+        url: https://vitejs.dev/
+        description: 下一代前端构建工具文档
+      - name: Tailwind CSS
+        url: https://tailwindcss.com/
+        description: 原子化 CSS 框架文档
+      - name: Ant Design
+        url: https://ant.design/
+        description: 企业级 React UI 组件库
+      - name: Element Plus
+        url: https://element-plus.org/zh-CN/
+        description: Vue 3 组件库中文文档
+      - name: Can I Use
+        url: https://caniuse.com/
+        description: 浏览器特性兼容性查询表
+
+  - name: 常用工具
+    icon: wrench
+    description: 日常开发与调试工具
+    links:
+      - name: JSON 在线解析
+        url: https://www.json.cn/
+        description: JSON 格式化、校验与转换
+      - name: JSON Diff
+        url: https://www.jsondiff.com/
+        description: 两段 JSON 结构差异对比
+      - name: JSON Crack
+        url: https://jsoncrack.com/
+        description: JSON 数据可视化图谱
+      - name: Regex101
+        url: https://regex101.com/
+        description: 正则表达式在线测试与解释
+      - name: tool.lu
+        url: https://tool.lu/
+        description: 时间戳、编码、加解密等开发者工具集
+      - name: IP 与域名查询
+        url: https://ip.cn/
+        description: IP 归属地、备案与网站检测
+      - name: TinyPNG
+        url: https://tinypng.com/
+        description: 无损压缩 PNG 与 JPG 图片
+      - name: Excalidraw
+        url: https://excalidraw.com/
+        description: 手绘风格在线白板与架构图
+      - name: iconfont 矢量图标库
+        url: https://www.iconfont.cn/
+        description: 阿里图标库，支持 Symbol 与字体
+      - name: Lucide Icons
+        url: https://lucide.dev/
+        description: 开源线条图标集与图标检索
+      - name: BootCDN
+        url: https://www.bootcdn.cn/
+        description: 国内常用前端静态库 CDN 加速
+      - name: DeepL 翻译
+        url: https://www.deepl.com/zh
+        description: 高质量文档与网页翻译
+
+  - name: 学习与资讯
+    icon: graduation-cap
+    description: 教程、知识分享与视频学习
+    links:
+      - name: 菜鸟教程
+        url: https://www.runoob.com/
+        description: 编程基础教程与参考
+      - name: 哔哩哔哩
+        url: https://www.bilibili.com/
+        description: 视频学习与科技内容
+      - name: 阮一峰的网络日志
+        url: https://www.ruanyifeng.com/blog/
+        description: 技术与科技随笔
+      - name: 力扣 LeetCode
+        url: https://leetcode.cn/
+        description: 算法题库与面试刷题
+      - name: 牛客网
+        url: https://www.nowcoder.com/
+        description: 求职笔试面试与编程练习
+      - name: 极客时间
+        url: https://www.geekbang.org/
+        description: IT 进阶专栏与视频课程
+      - name: 慕课网
+        url: https://www.imooc.com/
+        description: 实战型 IT 技能课程
+      - name: InfoQ 中文站
+        url: https://www.infoq.cn/
+        description: 架构与前沿技术资讯
+      - name: 少数派
+        url: https://sspai.com/
+        description: 高效数字工作与工具测评
+
+  - name: AI 助手
+    icon: sparkles
+    description: 对话式大模型与智能写作工具
+    links:
+      - name: DeepSeek
+        url: https://chat.deepseek.com/
+        description: 深度推理与代码能力突出的大模型
+      - name: 通义千问
+        url: https://tongyi.com/
+        description: 阿里通义大模型对话助手
+      - name: Kimi
+        url: https://kimi.moonshot.cn/
+        description: 月之暗面长文本 AI 助手
+      - name: 豆包
+        url: https://www.doubao.com/
+        description: 字节跳动 AI 对话与效率助手
+      - name: 腾讯元宝
+        url: https://yuanqi.tencent.com/
+        description: 腾讯混元大模型助手
+      - name: 智谱清言
+        url: https://chatglm.cn/
+        description: 智谱 GLM 对话与数据分析
+
+  - name: 日常常用
+    icon: globe
+    description: 搜索、百科与生活服务
+    links:
+      - name: 必应
+        url: https://cn.bing.com/
+        description: 微软必应搜索引擎
+      - name: 百度
+        url: https://www.baidu.com/
+        description: 中文网页与资讯搜索
+      - name: 知乎
+        url: https://www.zhihu.com/
+        description: 问答社区与深度经验内容
+      - name: 微博
+        url: https://weibo.com/
+        description: 热点话题与社交资讯
+      - name: 百度网盘
+        url: https://pan.baidu.com/
+        description: 文件存储与分享
+      - name: 腾讯文档
+        url: https://docs.qq.com/
+        description: 在线文档、表格与协作
+      - name: 语雀
+        url: https://www.yuque.com/
+        description: 知识笔记与团队文档库
+      - name: 高德地图
+        url: https://www.amap.com/
+        description: 路线规划与出行查询
+      - name: 铁路 12306
+        url: https://www.12306.cn/
+        description: 火车票购票与行程查询
+      - name: 网易云音乐
+        url: https://music.163.com/
+        description: 在线音乐与歌单
+      - name: 京东
+        url: https://www.jd.com/
+        description: 自营电商与数码购物
+      - name: 淘宝
+        url: https://www.taobao.com/
+        description: 综合网购平台

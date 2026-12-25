@@ -24,7 +24,7 @@
 {{- $isListPage := or (ne .Kind `page`) (eq .Layout `archives`) (eq .Layout `search`) }}
 <body{{ if $isListPage }} class="list"{{ end }} id="top">
     {{ partialCached "header.html" . .Page -}}
-    <main class="main">
+    <main class="main{{ if eq .Layout `nav` }} main-wide{{ end }}">
         {{- block "main" . }}{{ end }}
     </main>
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
