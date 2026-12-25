@@ -1,4 +1,0 @@
-{{- $js := resources.Get "js/app.js" -}}
-{{- if hugo.IsProduction -}}{{- $js = $js | minify -}}{{- end -}}
-{{- $js = $js | fingerprint "sha384" -}}
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

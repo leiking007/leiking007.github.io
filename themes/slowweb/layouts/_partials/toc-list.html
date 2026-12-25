@@ -1,6 +1,0 @@
-{{- $headings := . -}}
-<ol class="toc__list">
-  {{- range $i, $h := $headings -}}
-    <li><a href="#{{ $h.ID }}"><span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>{{ $h.Title }}</a></li>
-  {{- end -}}
-</ol>

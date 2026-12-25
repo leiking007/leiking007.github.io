@@ -1,6 +1,0 @@
-{{ define "paginate" }}
-  {{- if .Pages -}}{{- .Store.Set "paginator" (.Paginate .Pages) -}}{{- end -}}
-{{ end }}
-{{ define "main" }}
-  {{ partial "taxonomy-detail.html" . }}
-{{ end }}
