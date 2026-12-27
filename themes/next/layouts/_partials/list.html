@@ -1,0 +1,23 @@
+{{- range . }}
+<h2 class="collection-year"><span class="collection-header">{{ .Key }}</span></h2>
+{{- range .Pages }}
+<article class="archive-entry">
+  <header class="post-header">
+    <div class="post-meta-container">
+      {{- $month := .Date.Format "01-02" }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ $month }}</time>
+    </div>
+    <h3 class="post-title">
+      {{- if isset .Params "extlink" }}
+      <a href="{{ .Params.extlink }}" rel="noopener external nofollow noreferrer" target="_blank" class="exturl post-title-link post-title-link-external">
+        {{ .Title }}
+        <i class="fa fa-external-link-alt" aria-hidden="true"></i>
+      </a>
+      {{- else }}
+      <a class="post-title-link" href="{{ .RelPermalink | relLangURL }}">{{ .Title }}</a>
+      {{- end }}
+    </h3>
+  </header>
+</article>
+{{- end }}
+{{- end }}

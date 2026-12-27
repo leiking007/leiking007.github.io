@@ -1,0 +1,49 @@
+{{- $posts := where site.RegularPages "Section" "in" (slice "posts") -}}
+{{- $latest := false -}}
+{{- with $posts.ByDate.Reverse -}}
+  {{- $latest = index . 0 -}}
+{{- end -}}
+
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="home-hero__glow" aria-hidden="true"></div>
+
+  <div class="home-hero__main">
+    <p class="home-hero__eyebrow">
+      <span class="home-hero__dot" aria-hidden="true"></span>
+      HELLO, NICE TO MEET YOU
+    </p>
+    <h2 class="home-hero__title" id="home-hero-title">
+      见微知著，<br><em>把日常写成值得重读的注脚。</em>
+    </h2>
+    <p class="home-hero__desc">
+      这里收藏关于 Hugo、Go、前端工程与阅读生活的思考。不追热点，只写经过实践和消化的东西。
+    </p>
+    <div class="home-hero__actions">
+      {{- with $latest }}
+      <a class="hero-btn pill-button hero-btn--solid" href="{{ .RelPermalink }}">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+        阅读最新文章
+      </a>
+      {{- end }}
+      <a class="hero-btn pill-button hero-btn--ghost" href="{{ "/about/" | relLangURL }}">
+        关于这个博客
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <aside class="home-hero__now" aria-labelledby="home-now-title">
+    <h2 class="hero-now__head" id="home-now-title">
+      <span class="hero-now__pulse" aria-hidden="true"></span>
+      Now
+    </h2>
+    <ul class="hero-now__list">
+      <li><span>正在写</span><strong>Hugo 与 Go 的实践笔记</strong></li>
+      <li><span>正在读</span><strong>《纳瓦尔宝典》</strong></li>
+      <li><span>正在听</span><strong>雨声与 Lo-fi</strong></li>
+      {{- with $latest }}
+      <li><span>最新更新</span><strong>{{ .Date.Format "2006.01.02" }}</strong></li>
+      {{- end }}
+    </ul>
+  </aside>
+</section>

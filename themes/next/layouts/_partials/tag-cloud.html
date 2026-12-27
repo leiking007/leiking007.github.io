@@ -1,0 +1,21 @@
+{{- $tags := site.Taxonomies.tags -}}
+{{- $currentTag := "" -}}
+{{- if and (eq .Kind "term") (eq .Data.Plural "tags") -}}
+  {{- $currentTag = .Title -}}
+{{- end -}}
+<section class="tag-cloud" aria-labelledby="tag-cloud-title">
+  <h2 class="tag-cloud-title" id="tag-cloud-title">
+    {{ T "Terms.tags" (len $tags) | safeHTML }}
+  </h2>
+  <ul class="tag-cloud-tags">
+    {{- range $name, $items := $tags }}
+    {{- $isActive := and $currentTag (eq .Page.Title $currentTag) }}
+    <li>
+      <a href="{{ .Page.RelPermalink }}"{{ if $isActive }} class="is-active" aria-current="page"{{ end }}>
+        {{ .Page.Title }}
+        <span class="tag-list-count"><sup>({{ len $items }})</sup></span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</section>

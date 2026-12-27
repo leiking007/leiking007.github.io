@@ -1,0 +1,34 @@
+{{- $currentPage := .Page -}}
+<nav class="site-nav" id="site-nav" aria-label="{{ site.Title }}">
+  <ul class="main-menu menu">
+    {{- range site.Menus.main }}
+      {{- $active := $currentPage.IsMenuCurrent .Menu . -}}
+      <li class="menu-item menu-item-{{ .Identifier }}">
+        <a href="{{ .URL | relLangURL }}" class="hvr-icon-pulse{{ if .HasChildren }} menus-parent{{ end }}{{ if $active }} menu-item-active{{ end }}"{{ if $active }} aria-current="page"{{ end }}{{ if .HasChildren }} aria-expanded="false"{{ end }}>
+          <i class="fa fa-{{ .Pre }} hvr-icon" aria-hidden="true"></i>{{ .Name -}}
+          {{- if .HasChildren }}
+          <span class="menu-item-shrink-icon" aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+          {{- end }}
+        </a>
+        {{- if .HasChildren }}
+        <ul class="menu-children">
+          {{- range .Children }}
+            {{- $active = $currentPage.IsMenuCurrent .Menu . }}
+          <li class="menu-child-item">
+            <a href="{{ .URL | relLangURL }}" class="hvr-icon-pulse{{ if $active }} menu-item-active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>
+              <i class="fa hvr-icon" aria-hidden="true"></i>{{ .Name }}
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </li>
+    {{- end }}
+
+    <li class="menu-item menu-item-search">
+      <button type="button" class="popup-trigger hvr-icon-pulse" aria-expanded="false" aria-controls="search-popup">
+        <i class="fa fa-search fa-fw hvr-icon" aria-hidden="true"></i>{{ T "Sidebar.label.search" }}
+      </button>
+    </li>
+  </ul>
+</nav>

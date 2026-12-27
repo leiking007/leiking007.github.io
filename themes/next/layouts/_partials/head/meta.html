@@ -1,0 +1,41 @@
+{{- $description := .Description | default site.Params.description -}}
+{{- $keywords := site.Params.keywords -}}
+{{- if and .IsPage .Params.tags -}}
+  {{- $keywords = delimit .Params.tags "," -}}
+{{- end -}}
+{{- $favicon := dict
+  "icon"          "/imgs/icons/favicon.ico"
+  "small"         "/imgs/icons/favicon_16x16_next.png"
+  "medium"        "/imgs/icons/favicon_32_32_next.png"
+  "appleTouchIcon" "/imgs/icons/apple_touch_icon_next.png"
+-}}
+{{- $image := site.Params.customLogo | default (site.Params.avatar | default "/imgs/hugo_next_avatar.png") -}}
+{{- if and .IsPage .Params.images -}}
+  {{- $image = index .Params.images 0 -}}
+{{- end -}}
+{{- .Scratch.Set "metaImg" $image -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1b4a44" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2b28" media="(prefers-color-scheme: dark)">
+{{ hugo.Generator }}
+<meta name="description" content="{{ $description }}">
+{{- with site.Params.author }}
+<meta name="author" content="{{ . }}">
+{{- end }}
+{{- with $keywords }}
+<meta name="keywords" content="{{ . }}">
+{{- end }}
+{{- with $favicon.icon }}
+<link rel="icon" href="{{ . }}" sizes="any">
+{{- end }}
+{{- with $favicon.small }}
+<link rel="icon" type="image/png" sizes="16x16" href="{{ . }}">
+{{- end }}
+{{- with $favicon.medium }}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ . }}">
+{{- end }}
+{{- with $favicon.appleTouchIcon }}
+<link rel="apple-touch-icon" sizes="180x180" href="{{ . }}">
+{{- end }}

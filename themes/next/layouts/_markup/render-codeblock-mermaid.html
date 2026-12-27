@@ -1,0 +1,5 @@
+{{- $align := default "center" .Attributes.align -}}
+<div class="mermaid mermaid--{{ $align }}">
+  {{ .Inner | htmlEscape | safeHTML }}
+</div>
+{{- .Page.Store.SetInMap "scParams" "mermaid" true -}}

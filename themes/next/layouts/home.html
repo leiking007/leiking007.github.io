@@ -1,0 +1,15 @@
+{{ define "main_inner_class" }}index posts-expand{{ end }}
+
+{{ define "main" }}
+  {{- $pages := where site.RegularPages "Section" "in" (slice "posts") -}}
+  {{- $paginator := .Paginate $pages -}}
+
+  {{- if eq $paginator.PageNumber 1 -}}
+    {{ partial "home/hero.html" . }}
+  {{- end -}}
+
+  {{- range $paginator.Pages -}}
+    {{ partial "post.html" (dict "ctx" . "IsHome" true) }}
+  {{- end -}}
+  {{ partial "pagination.html" . }}
+{{ end }}

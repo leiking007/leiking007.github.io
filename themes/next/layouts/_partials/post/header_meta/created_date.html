@@ -1,0 +1,15 @@
+{{- $dateFormat := "2006-01-02" -}}
+{{- $timeFormat := "2006-01-02 15:04:05 -07:00" -}}
+{{- $createdDate := .Date.Format $dateFormat -}}
+{{- $createdTime := .Date.Format $timeFormat }}
+<span class="post-meta-item">
+  <span class="post-meta-item-icon" aria-hidden="true">
+    <i class="fas fa-solid fa-calendar"></i>
+  </span>
+  <span class="post-meta-item-text" title="{{ T "PostMeta.publish.date" }}">
+    {{ print (T "PostMeta.publish.date") (T "Symbol.colon") }}
+  </span>
+  <time class="post-meta-created" title="{{ print (T "PostMeta.publish.time") (T "Symbol.colon") }}{{ $createdTime }}" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+    {{ $createdDate }}
+  </time>
+</span>

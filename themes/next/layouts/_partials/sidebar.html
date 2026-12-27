@@ -1,0 +1,39 @@
+{{- $tocEnable := and .IsPage .Params.toc | default true -}}
+<button type="button" class="toggle sidebar-toggle" aria-label="{{ T "Sidebar.label.overview" }}" aria-expanded="false" aria-controls="sidebar">
+  <span class="toggle-line" aria-hidden="true"></span>
+  <span class="toggle-line" aria-hidden="true"></span>
+  <span class="toggle-line" aria-hidden="true"></span>
+</button>
+
+<aside class="sidebar" id="sidebar" aria-label="{{ T "Sidebar.label.overview" }}">
+  <div class="sidebar-inner {{ if $tocEnable }}sidebar-nav-active sidebar-toc-active{{ else }}sidebar-overview-active{{ end }}">
+    <ul class="sidebar-nav" role="tablist" aria-label="{{ T "Sidebar.label.overview" }}">
+      <li class="sidebar-nav-toc" role="presentation">
+        <button type="button" role="tab" id="sidebar-tab-toc" aria-controls="sidebar-toc" aria-selected="{{ if $tocEnable }}true{{ else }}false{{ end }}">
+          {{ T "Sidebar.label.toc" }}
+        </button>
+      </li>
+      <li class="sidebar-nav-overview" role="presentation">
+        <button type="button" role="tab" id="sidebar-tab-overview" aria-controls="sidebar-overview" aria-selected="{{ if $tocEnable }}false{{ else }}true{{ end }}">
+          {{ T "Sidebar.label.overview" }}
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-panel-container">
+      <section class="post-toc-wrap sidebar-panel" id="sidebar-toc" role="tabpanel" aria-labelledby="sidebar-tab-toc">
+        <div class="post-toc animated">{{ .TableOfContents }}</div>
+      </section>
+      <section class="site-overview-wrap sidebar-panel" id="sidebar-overview" role="tabpanel" aria-labelledby="sidebar-tab-overview">
+        {{ partialCached "sidebar/overview.html" . }}
+        {{ partialCached "sidebar/note.html" . }}
+        {{- with .Scratch.Get "sidebar" }}
+          {{ partialCached . $ }}
+        {{- end }}
+      </section>
+    </div>
+  </div>
+
+  {{ partialCached "sidebar/siteinfo.html" . }}
+</aside>
+<div class="sidebar-dimmer" aria-hidden="true"></div>

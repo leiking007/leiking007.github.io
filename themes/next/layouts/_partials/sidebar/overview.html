@@ -1,0 +1,58 @@
+{{- $author := site.Params.author -}}
+{{- $avatar := site.Params.avatar | default "/imgs/hugo_next_avatar.png" -}}
+<div class="site-author site-overview-item animated">
+  {{- with $avatar }}
+  <img class="site-author-image" src="{{ . }}" alt="{{ $author }}" decoding="async">
+  {{- end }}
+  <p class="site-author-name">{{ $author }}</p>
+  <p class="site-description">{{ site.Params.description }}</p>
+</div>
+
+<div class="links-of-social site-overview-item animated">
+  {{- range $key, $value := site.Params.socials }}
+    {{- $parts := split $value "||" -}}
+    {{- $name := trim (index $parts 0) " " -}}
+    {{- $url := trim (index $parts 1) " " -}}
+    {{- $icon := trim (index $parts 2) " " -}}
+    {{- $iconClass := printf "%s fa-fw hvr-icon" $icon -}}
+  <span class="links-of-social-item">
+    <a href="{{ $url }}" title="{{ $name }} → {{ $url }}" rel="noopener noreferrer" target="_blank" aria-label="{{ $name }}" class="hvr-icon-pulse">
+      <i class="{{ $iconClass }}" aria-hidden="true"></i>
+      {{ $name }}
+    </a>
+  </span>
+  {{- end }}
+</div>
+
+{{- $locale := upper site.Language.Locale -}}
+{{- $langCode := substr site.Language.Locale 0 2 -}}
+{{- if in (slice "ZH-CN" "ZH" "ZH-CHS") $locale }}{{ $langCode = "zh-hans" }}{{ end -}}
+{{- if in (slice "ZH-CHT" "ZH-HK" "ZH-MO" "ZH-TW" "ZH-SG") $locale }}{{ $langCode = "zh-hant" }}{{ end -}}
+{{- $license := "by-nc-sa" -}}
+{{- $licenseKey := upper $license -}}
+{{- $licenseUrl := printf "https://creativecommons.org/licenses/%s/4.0/deed.%s" $license $langCode -}}
+{{- $imageName := replace $license "-" "_" -}}
+<div class="cc-license animated">
+  <a href="{{ $licenseUrl }}" class="cc-opacity" rel="noopener noreferrer" target="_blank" title="{{ T "Sidebar.label.ccommons" }}">
+    <img src="{{ printf "imgs/cc/big/%s.svg" $imageName | relURL }}" alt="{{ T "Sidebar.label.ccommons" }}" loading="lazy" decoding="async">
+  </a>
+</div>
+
+{{- with site.Params.links }}
+<div class="links-of-blogroll site-overview-item animated">
+  <h2 class="links-of-blogroll-title">
+    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
+    常常访问
+  </h2>
+  <ul class="links-of-blogroll-list">
+    {{- range $key, $value := . }}
+      {{- $parts := split $value "||" -}}
+      {{- $name := trim (index $parts 0) " " -}}
+      {{- $url := trim (index $parts 1) " " }}
+    <li class="links-of-blogroll-item">
+      <a href="{{ $url }}" title="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a>
+    </li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}

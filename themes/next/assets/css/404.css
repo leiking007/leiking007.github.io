@@ -1,0 +1,227 @@
+/* Standalone 404 page — shares the site's palette without loading theme CSS. */
+:root {
+  color-scheme: light;
+  --body-bg-color: #f2eee5;
+  --content-bg-color: #fffdf8;
+  --text-color: #3b4145;
+  --muted-color: #7e8784;
+  --link-color: #1f5f57;
+  --theme-color: #1b4a44;
+  --accent-color: #e7a45c;
+  --border-color: rgba(93, 82, 62, 0.14);
+  --page-shadow: 0 32px 64px -38px rgba(20, 45, 40, 0.55);
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --body-bg-color: #12181b;
+  --content-bg-color: #1b2326;
+  --text-color: #cfd6d3;
+  --muted-color: #8c9995;
+  --link-color: #8cc8bd;
+  --theme-color: #102c29;
+  --page-shadow: 0 32px 64px -34px rgba(0, 0, 0, 0.8);
+  --border-color: rgba(255, 255, 255, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 24px;
+  color: var(--text-color);
+  background-color: var(--body-bg-color);
+  background-image:
+    radial-gradient(900px 520px at 8% 0%, rgba(231, 164, 92, 0.2), transparent 60%),
+    radial-gradient(760px 480px at 96% 100%, rgba(27, 74, 68, 0.16), transparent 58%);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.error-card {
+  position: relative;
+  width: min(100%, 760px);
+  overflow: hidden;
+  padding: 58px 56px 46px;
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  background: var(--content-bg-color);
+  box-shadow: var(--page-shadow);
+  text-align: center;
+}
+
+.error-card::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 164, 92, 0.28), transparent 68%);
+  pointer-events: none;
+}
+
+.error-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(231, 164, 92, 0.14);
+  color: #a05a22;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 2;
+  text-transform: uppercase;
+}
+
+.error-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+
+:root[data-theme="dark"] .error-badge {
+  color: #f0c58d;
+}
+
+.error-code {
+  position: relative;
+  margin: 0;
+  color: var(--theme-color);
+  font-family: Georgia, "Times New Roman", var(--font-serif);
+  font-size: clamp(92px, 19vw, 150px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+:root[data-theme="dark"] .error-code {
+  color: #f3e7d4;
+}
+
+.error-code span {
+  color: var(--accent-color);
+}
+
+.error-title {
+  margin: 18px 0 10px;
+  color: var(--text-color);
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.error-message {
+  max-width: 30em;
+  margin: 0 auto;
+  color: var(--muted-color);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.error-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 1px solid var(--theme-color);
+  border-radius: 999px;
+  color: var(--theme-color);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.error-button:hover {
+  background: rgba(27, 74, 68, 0.07);
+  transform: translateY(-2px);
+}
+
+.error-button--primary {
+  background: var(--theme-color);
+  color: #fffaf0;
+}
+
+.error-button--primary:hover {
+  background: #0d2b28;
+  color: #fffaf0;
+}
+
+:root[data-theme="dark"] .error-button {
+  border-color: var(--link-color);
+  color: var(--link-color);
+}
+
+:root[data-theme="dark"] .error-button:hover {
+  background: rgba(140, 200, 189, 0.1);
+}
+
+:root[data-theme="dark"] .error-button--primary {
+  background: var(--link-color);
+  color: #10201e;
+}
+
+:root[data-theme="dark"] .error-button--primary:hover {
+  background: #a9d9cf;
+  color: #10201e;
+}
+
+.error-sign {
+  margin: 34px 0 0;
+  color: var(--muted-color);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .error-card {
+    padding: 40px 22px 34px;
+    border-radius: 22px;
+  }
+
+  .error-message {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-button {
+    transition: none;
+  }
+}

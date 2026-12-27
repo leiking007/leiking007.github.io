@@ -1,0 +1,4 @@
+{{- $anchor := .Anchor | safeURL -}}
+<h{{ .Level }} id="{{ $anchor }}">{{ .Text | safeHTML }}
+  <a class="header-anchor" href="#{{ $anchor }}" aria-label="{{ T "PostMeta.anchor" | default "Permalink" }}: {{ .PlainText }}"></a>
+</h{{ .Level }}>

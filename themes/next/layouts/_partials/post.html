@@ -1,0 +1,16 @@
+{{- $post := .ctx | default . -}}
+{{- $isHome := .IsHome | default false -}}
+{{- $tocEnable := $post.Params.toc | default true -}}
+<article class="post-block post-content" lang="{{ $post.Site.Language.Locale }}">
+  <header class="post-header">
+    {{ partial "post/header.html" (dict "ctx" $post "IsHome" $isHome) }}
+  </header>
+
+  <div class="post-body{{ if $tocEnable }} autonumber{{ end }}">
+    {{ partial "post/body.html" (dict "ctx" $post "IsHome" $isHome) }}
+  </div>
+
+  <footer class="post-footer">
+    {{ partial "post/footer.html" (dict "ctx" $post "IsHome" $isHome) }}
+  </footer>
+</article>

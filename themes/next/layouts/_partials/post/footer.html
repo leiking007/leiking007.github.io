@@ -1,0 +1,42 @@
+{{- with .ctx -}}
+{{- if $.IsHome -}}
+  {{- if not .Params.Expand }}
+<div class="post-button">
+  <a class="btn pill-button" href="{{ .RelPermalink | relLangURL }}#more" rel="contents">
+    {{ T "PostMeta.more" }} &raquo;
+  </a>
+</div>
+  {{- end }}
+<div class="post-eof" aria-hidden="true"></div>
+{{- else -}}
+  {{ partial "post/footer_meta/tags.html" . }}
+
+  <hr>
+  {{- /* Front matter can explicitly opt out with `copyright: false`. */ -}}
+  {{- if and (not (isset .Params "copyright")) (not .Params.copyright) }}
+    {{ partial "post/footer_meta/copyright.html" . }}
+  {{- end }}
+  {{- if and (not (isset .Params "followme")) (not .Params.followme) }}
+    {{ partial "post/footer_meta/followme.html" . }}
+  {{- end }}
+  {{- if and (not (isset .Params "nav")) (not .Params.nav) }}
+  <nav class="post-nav" aria-label="{{ T "PostNav.label" | default "Post navigation" }}">
+    <div class="post-nav-next post-nav-item">
+      {{- with .NextInSection }}
+      <a href="{{ .RelPermalink | relLangURL }}" rel="next" title="{{ .Title }}">
+        <i class="fa fa-chevron-left" aria-hidden="true"></i> {{ .Title }}
+      </a>
+      {{- end }}
+    </div>
+    <div class="post-nav-prev post-nav-item">
+      {{- with .PrevInSection }}
+      <a href="{{ .RelPermalink | relLangURL }}" rel="prev" title="{{ .Title }}">
+        {{ .Title }}
+        <i class="fa fa-chevron-right" aria-hidden="true"></i>
+      </a>
+      {{- end }}
+    </div>
+  </nav>
+  {{- end }}
+{{- end -}}
+{{- end -}}

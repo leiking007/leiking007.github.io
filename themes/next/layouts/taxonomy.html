@@ -1,0 +1,71 @@
+{{ define "title" }}
+{{ .Params.Title | default (T .Data.Plural) | default .Data.Plural }} - {{ .Site.Title }}
+{{ end }}
+{{ define "main_inner_class" }}{{ if eq .Data.Plural "tags" }}tags posts-collapse{{ else }}{{ .Data.Plural }} posts-expand{{ end }}{{ end }}
+
+{{ define "main" }}
+{{- $isCategories := eq .Data.Plural "categories" -}}
+{{- $isTags := eq .Data.Plural "tags" -}}
+<section class="post-block" lang="{{ site.Language.Locale }}">
+  <header class="post-header">
+    <h1>
+      {{- if $isCategories }}
+        {{ T "CateTitle" }}
+      {{- else if $isTags }}
+        {{ T "TagTitle" }}
+      {{- end }}
+    </h1>
+  </header>
+
+  {{- if $isTags }}
+  <div class="tag-page-cloud">
+    {{ partial "tag-cloud.html" . }}
+  </div>
+  <div class="tag-content" data-tag-content aria-live="polite">
+    <p class="tag-empty-hint">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      从上方选择一个标签，查看该标签下的文章。
+    </p>
+  </div>
+  {{- else }}
+  <div class="post-body">
+    {{- if $isCategories }}
+      {{- $pages := .Scratch.Get "pages" -}}
+      {{- $secondaryCategories := slice }}
+    <section class="category-all-page" aria-labelledby="category-all-title">
+      <h2 class="category-all-title" id="category-all-title">
+        {{ T "Terms.categories" (.Scratch.Get "catsCount") | safeHTML }}
+      </h2>
+      <div class="category-all">
+        <ul class="category-list">
+          {{- range site.Taxonomies.categories.ByCount }}
+            {{- $primaryCategory := .Page.Title -}}
+            {{- $primaryCount := 0 -}}
+            {{- range where $pages "Params.categories" "intersect" (slice $primaryCategory) }}
+              {{- if eq (index .Params.categories 0) $primaryCategory }}
+                {{- $primaryCount = add $primaryCount 1 -}}
+                {{- if isset .Params.categories 1 -}}
+                  {{- $secondary := index .Params.categories 1 -}}
+                  {{- if not (in $secondaryCategories $secondary) -}}
+                    {{- $secondaryCategories = $secondaryCategories | append $secondary -}}
+                  {{- end -}}
+                {{- end -}}
+              {{- end -}}
+            {{- end }}
+            {{- if not (in $secondaryCategories $primaryCategory) }}
+          <li class="category-list-item">
+            <a class="category-list-link" href="{{ "categories/" | relLangURL }}{{ $primaryCategory | urlize }}/">
+              {{ $primaryCategory }}
+              <span class="category-list-count">{{ $primaryCount }}</span>
+            </a>
+          </li>
+            {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+    </section>
+    {{- end }}
+  </div>
+  {{- end }}
+</section>
+{{ end }}

@@ -1,0 +1,45 @@
+{{- $favicon := dict
+  "icon"          "/imgs/icons/favicon.ico"
+  "small"         "/imgs/icons/favicon_16x16_next.png"
+  "medium"        "/imgs/icons/favicon_32_32_next.png"
+  "appleTouchIcon" "/imgs/icons/apple_touch_icon_next.png"
+-}}
+{{- $errorCss := resources.Get "css/404.css" -}}
+{{- if hugo.IsProduction -}}
+  {{- $errorCss = $errorCss | minify -}}
+{{- end -}}
+{{- $errorCss = $errorCss | fingerprint "sha256" -}}
+{{- $themeInit := resources.Get "js/theme-init.js" -}}
+{{- if hugo.IsProduction -}}
+  {{- $themeInit = $themeInit | minify -}}
+{{- end -}}
+{{- $themeInit = $themeInit | fingerprint "sha256" -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="color-scheme" content="light dark">
+  <title>404 · {{ site.Title }}</title>
+  <link rel="icon" href="{{ $favicon.icon }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ $favicon.small }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon.medium }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ $favicon.appleTouchIcon }}">
+  <script src="{{ $themeInit.RelPermalink }}" integrity="{{ $themeInit.Data.Integrity }}"></script>
+  <link rel="stylesheet" href="{{ $errorCss.RelPermalink }}" integrity="{{ $errorCss.Data.Integrity }}">
+</head>
+<body>
+  <main class="error-card">
+    <p class="error-badge">Lost in the woods</p>
+    <p class="error-code" aria-hidden="true">4<span>0</span>4</p>
+    <h1 class="error-title">这一页走丢了</h1>
+    <p class="error-message">你访问的页面可能已经被移动、改名，或者从未存在过。不妨回到首页，或者去归档里逛逛。</p>
+    <nav class="error-actions" aria-label="返回导航">
+      <a class="error-button error-button--primary" href="{{ "/" | relLangURL }}">返回首页</a>
+      <a class="error-button" href="{{ "/archives/" | relLangURL }}">看看归档</a>
+    </nav>
+    <p class="error-sign">{{ site.Title }} · {{ site.Params.subtitle }}</p>
+  </main>
+</body>
+</html>

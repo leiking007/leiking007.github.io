@@ -1,0 +1,4 @@
+# Hugo 生成文件
+public/
+resources/_gen/
+.hugo_build.lock

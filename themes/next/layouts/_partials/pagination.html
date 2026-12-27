@@ -1,0 +1,33 @@
+{{- $pag := .Paginator -}}
+{{- $totalPages := $pag.TotalPages -}}
+{{- $begin := sub $pag.PageNumber 4 -}}
+{{- $end := add $pag.PageNumber 4 -}}
+{{- if lt $begin 0 -}}
+  {{- $end = sub $end $begin -}}
+  {{- $begin = 0 -}}
+{{- end -}}
+{{- $overflow := sub $totalPages $end -}}
+{{- if lt $overflow 0 -}}
+  {{- $begin = add $begin $overflow -}}
+{{- end }}
+<nav class="pagination" aria-label="{{ T "Pagination.label" | default "Pagination" }}">
+  {{- if $pag.HasPrev }}
+  <a class="extend prev" rel="prev" href="{{ $pag.Prev.URL }}" aria-label="{{ T "Pagination.previous" | default "Previous page" }}">
+    <i class="fa fa-angle-left" aria-hidden="true"></i>
+  </a>
+  {{- end }}
+  {{- range $pager := $pag.Pagers }}
+    {{- if and (ge $pager.PageNumber $begin) (le $pager.PageNumber $end) }}
+      {{- if eq $pager $pag }}
+  <span class="page-number current" aria-current="page">{{ $pager.PageNumber }}</span>
+      {{- else }}
+  <a class="page-number" href="{{ $pager.URL }}">{{ $pager.PageNumber }}</a>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- if $pag.HasNext }}
+  <a class="extend next" rel="next" href="{{ $pag.Next.URL }}" aria-label="{{ T "Pagination.next" | default "Next page" }}">
+    <i class="fa fa-angle-right" aria-hidden="true"></i>
+  </a>
+  {{- end }}
+</nav>

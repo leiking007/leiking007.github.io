@@ -1,0 +1,30 @@
+{{- $title := site.Title -}}
+<div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <button type="button" class="toggle" aria-label="{{ T "Sidebar.label.navToggle" | default "Toggle navigation" }}" aria-expanded="false" aria-controls="site-nav">
+      <span class="toggle-line" aria-hidden="true"></span>
+      <span class="toggle-line" aria-hidden="true"></span>
+      <span class="toggle-line" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="site-meta">
+    <a href="{{ "/" | relLangURL }}" class="brand" rel="home">
+      <span class="logo-line" aria-hidden="true"></span>
+      <h1 class="site-title">{{ $title }}</h1>
+      <span class="logo-line" aria-hidden="true"></span>
+    </a>
+    {{- with site.Params.subtitle }}
+    <p class="site-subtitle">{{ . }}</p>
+    {{- end }}
+    {{- with site.Params.customLogo }}
+    <img class="custom-logo-image" src="{{ . }}" alt="{{ $title }}">
+    {{- end }}
+  </div>
+
+  <div class="site-nav-right">
+    <button type="button" class="toggle popup-trigger" aria-label="{{ T "Sidebar.label.search" }}" aria-expanded="false" aria-controls="search-popup">
+      <i class="fa fa-search fa-fw fa-lg" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>

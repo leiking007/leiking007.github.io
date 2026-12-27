@@ -1,0 +1,2 @@
+{{- $title := .Title -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">

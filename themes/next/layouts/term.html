@@ -1,0 +1,30 @@
+{{ define "title" }}
+  {{ .Title }} - {{ T .Data.Singular | default .Data.Singular }} - {{ .Site.Title }}
+{{ end }}
+{{ define "main_inner_class" }}{{ .Data.Plural }} posts-collapse{{ end }}
+
+{{ define "main" }}
+{{- $isTags := eq .Data.Plural "tags" -}}
+<section class="post-block">
+  {{- if $isTags }}
+  <div class="tag-page-cloud">
+    {{ partial "tag-cloud.html" . }}
+  </div>
+  <div class="tag-content" data-tag-content aria-live="polite">
+  {{- end }}
+  <div class="post-content">
+    <header class="collection-title">
+      <h1 class="collection-header">
+        {{ .Title }}
+        <small>{{ T .Data.Singular | default .Data.Singular }}</small>
+      </h1>
+    </header>
+
+    {{ .Render "list" }}
+  </div>
+  {{- if $isTags }}
+  </div>
+  {{- end }}
+</section>
+{{ partial "pagination.html" . }}
+{{ end }}

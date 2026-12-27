@@ -1,0 +1,3 @@
+{{/* 视图模板：archives/section.html 通过 .Render "list" 调用；模板位于 archives 路径下，仅作用于归档页 */}}
+{{ $paginator := (.Paginate (where .Page.Site.RegularPages "Section" "in" (slice "posts"))).Pages.GroupByDate "2006" }}
+{{ partial "list.html" $paginator }}

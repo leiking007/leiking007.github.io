@@ -1,0 +1,14 @@
+{{- $videoId := "" -}}
+{{- $page := 1 -}}
+{{- if .IsNamedParams -}}
+  {{- $videoId = .Get "id" -}}
+  {{- with .Get "p" }}{{ $page = . }}{{ end -}}
+{{- else -}}
+  {{- $videoId = .Get 0 -}}
+  {{- with .Get 1 }}{{ $page = . }}{{ end -}}
+{{- end -}}
+{{- $title := .Get "title" | default "Bilibili video" -}}
+{{- $source := printf "https://player.bilibili.com/player.html?bvid=%s&page=%v" $videoId $page -}}
+<div class="bilibili-video">
+  <iframe src="{{ $source | safeURL }}" title="{{ $title }}" loading="lazy" allowfullscreen referrerpolicy="no-referrer"></iframe>
+</div>

@@ -1,0 +1,31 @@
+{{- if eq .Type "alert" -}}
+  {{- $alertIcons := dict
+    "info"      "circle-info"
+    "note"      "bell"
+    "help"      "circle-question"
+    "error"     "circle-xmark"
+    "warning"   "triangle-exclamation"
+    "success"   "circle-check"
+    "important" "circle-plus"
+  -}}
+  {{- $icon := index $alertIcons .AlertType | default "circle-info" -}}
+<aside class="post-alert-{{ .AlertType }}" role="note">
+  <p class="post-alert-title">
+    <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
+    <span>
+      {{- with .AlertTitle -}}
+        {{ . }}
+      {{- else -}}
+        {{ or (T (printf "PostAlert.%s" .AlertType)) (title .AlertType) }}
+      {{- end -}}
+    </span>
+  </p>
+  <div class="post-alert-content">
+    {{ .Text }}
+  </div>
+</aside>
+{{- else -}}
+<blockquote>
+  {{ .Text }}
+</blockquote>
+{{- end -}}

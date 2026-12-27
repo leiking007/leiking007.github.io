@@ -1,0 +1,7 @@
+{{- $isExternal := strings.HasPrefix .Destination "http" -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExternal }} rel="noopener external nofollow noreferrer" target="_blank" class="exturl"{{ end }}>
+  {{- .Text | safeHTML -}}
+  {{- if $isExternal -}}
+    <i class="fa fa-external-link-alt" aria-hidden="true"></i>
+  {{- end -}}
+</a>

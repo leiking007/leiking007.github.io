@@ -1,0 +1,7 @@
+{{- with .Params.tags }}
+<nav class="post-tags" aria-label="{{ T "PostMeta.tags" }}">
+  {{- range . }}
+  <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" rel="tag">{{ . }}</a>
+  {{- end }}
+</nav>
+{{- end }}

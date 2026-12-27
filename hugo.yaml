@@ -1,95 +1,103 @@
-# hugo server -D --ignoreCache --noHTTPCache --disableFastRender
-baseURL: 'https://pages.leilife.site/'
-languageCode: 'zh-cn'
-defaultContentLanguage: 'zh'
-title: 'Note'
-theme: 'Tangl'
-enableRobotsTXT: true
+# ===============================================================
+# 知微录 · Hugo 站点配置
+# 主题：next（Hugo NexT，Gemini 布局）
+# 要求：Hugo Extended >= 0.158.0
+# 说明：主题样式、功能开关与布局参数已固化在 themes/next 代码中，
+#       这里只保留站点身份、导航、Markdown 与搜索输出等必要配置。
+# ===============================================================
+
+baseURL: https://zhiweilu.example/
+title: 知微录
+theme: next
+
+defaultContentLanguage: zh-cn
+locale: zh-CN
 hasCJKLanguage: true
+enableEmoji: true
+enableRobotsTXT: true
 
 pagination:
-  pagerSize: 10
+  pagerSize: 4
 
 minify:
-  disableXML: true
   minifyOutput: true
 
-params:
-  env: 'production'
-  description: '一个使用 Hugo + Tangl 搭建的站点'
-  author: 'tangl'
-  mainSections: ['posts']
-  archivesPagerSize: 10
-  tagsPagerSize: 7
-  defaultTheme: 'auto'
-  ShowReadingTime: true
-  ShowShareButtons: false
-  ShowCodeCopyButtons: true
-  ShowPostNavLinks: false
-  ShowBreadCrumbs: false
-  ShowRSSButtonInSectionTermList: true
-  ShowToc: true
-  TocOpen: false
-  DateFormat: '2006-01-02'
-
-  homeInfoParams:
-    Title: '你好，欢迎 👋'
-    Content: '这里是使用 Hugo 与 Tangl 主题搭建的个人站点。'
-
-menu:
-  main:
-    - identifier: 'home'
-      name: '首页'
-      url: '/'
-      weight: 10
-      params:
-        icon: 'house'
-    - identifier: 'archives'
-      name: '归档'
-      url: '/archives/'
-      weight: 30
-      params:
-        icon: 'archive'
-    - identifier: 'categories'
-      name: '分类'
-      url: '/categories/'
-      weight: 35
-      params:
-        icon: 'folder'
-    - identifier: 'tags'
-      name: '标签'
-      url: '/tags/'
-      weight: 40
-      params:
-        icon: 'tags'
-    - identifier: 'nav'
-      name: '导航'
-      url: '/nav/'
-      weight: 45
-      params:
-        icon: 'compass'
-    - identifier: 'search'
-      name: '搜索'
-      url: '/search/'
-      weight: 50
-      params:
-        icon: 'search'
-    - identifier: 'about'
-      name: '关于'
-      url: '/about/'
-      weight: 60
-      params:
-        icon: 'user-round'
-
-outputs:
-  home: ['HTML', 'RSS', 'JSON']
-  section: ['HTML', 'RSS']
-
+# Markdown 渲染
 markup:
-  highlight:
-    noClasses: false
-    lineNos: true
-    lineNumbersInTable: true
   goldmark:
     renderer:
       unsafe: true
+  highlight:
+    anchorLineNos: true
+    codeFences: true
+    guessSyntax: true
+    lineNos: true
+    lineNumbersInTable: true
+    noClasses: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+
+# 输出：RSS 与本地搜索索引
+outputFormats:
+  RSS:
+    baseName: rss
+  LocalIndexes:
+    mediaType: application/xml
+    baseName: searchindexes
+    isPlainText: true
+    notAlternative: true
+outputs:
+  home: ["HTML", "RSS", "LocalIndexes"]
+
+# 导航菜单
+menus:
+  main:
+    - identifier: home
+      name: 首页
+      pageRef: /
+      pre: home
+      weight: 1
+    - identifier: archives
+      name: 归档
+      pageRef: /archives
+      pre: archive
+      weight: 2
+    - identifier: categories
+      name: 分类
+      pageRef: /categories
+      pre: folder
+      weight: 3
+    - identifier: tags
+      name: 标签
+      pageRef: /tags
+      pre: tags
+      weight: 4
+    - identifier: about
+      name: 关于
+      pageRef: /about
+      pre: user
+      weight: 5
+    - identifier: flinks
+      name: 友链
+      pageRef: /flinks
+      pre: thumbs-up
+      weight: 6
+
+# 站点身份与链接
+params:
+  author: 知微
+  subtitle: 见微知著，记录代码、阅读与日常
+  description: 一个关于技术、阅读和生活观察的安静角落。慢慢写，认真想，把每一次微小的发现留在这里。
+  keywords: 知微录,Hugo,NexT,Gemini,技术博客,阅读笔记,生活随笔
+
+  socials:
+    social0: GitHub || https://github.com/ || fab fa-github
+    social1: RSS || /rss.xml || fa fa-rss
+    social2: 写信 || mailto:hello@zhiweilu.example || fa fa-envelope
+
+  links:
+    link0: Hugo || https://gohugo.io/
+    link1: Hugo NexT || https://hugo-next.eu.org/
+    link2: Go 语言 || https://go.dev/
+    link3: MDN Web Docs || https://developer.mozilla.org/

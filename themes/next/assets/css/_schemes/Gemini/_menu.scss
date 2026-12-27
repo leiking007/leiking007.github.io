@@ -1,0 +1,23 @@
+.site-nav {
+  @include tablet() {
+    @include site-nav-hide-by-default();
+  }
+}
+
+.menu .menu-item {
+  display: block;
+  margin: 0;
+
+  a {
+    padding: 5px 20px;
+    position: relative;
+    text-align: left;
+    transition-property: background-color;
+  }
+
+  @include tablet-mobile() {
+    &.menu-item-search {
+      display: none;
+    }
+  }
+}

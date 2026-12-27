@@ -1,0 +1,14 @@
+{{- if .Params.categories -}}
+  {{- $category := index (last 1 .Params.categories) 0 }}
+<span class="post-meta-item">
+  <span class="post-meta-item-icon" aria-hidden="true">
+    <i class="fas fa-solid fa-folder-open"></i>
+  </span>
+  <span class="post-meta-item-text" title="{{ T "PostMeta.category" }}">
+    {{ print (T "PostMeta.category") (T "Symbol.colon") }}
+  </span>
+  <a href="{{ "/categories/" | relLangURL }}{{ $category | urlize }}/" rel="index">
+    {{ delimit .Params.categories "/" }}
+  </a>
+</span>
+{{- end }}

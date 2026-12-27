@@ -1,0 +1,3 @@
+{{/* 视图模板：供 term.html 通过 .Render "list" 调用，把文章按年份分组展示 */}}
+{{ $paginator := .Paginator.Pages.GroupByDate "2006" }}
+{{ partial "list.html" $paginator }}

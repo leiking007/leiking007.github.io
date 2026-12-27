@@ -1,0 +1,26 @@
+{{- $siteInfo := partialCached "_funs/cal_siteinfo.html" . -}}
+<section id="siteinfo-card-widget" class="sidebar-card-widget" aria-labelledby="siteinfo-title">
+  <h2 class="item-headline" id="siteinfo-title">
+    <i class="fas fa-chart-line" aria-hidden="true"></i>
+    <span>{{ T "SiteInfoItems.title" }}</span>
+  </h2>
+  <dl class="siteinfo">
+    <div class="siteinfo-item">
+      <dt class="item-name"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>{{ T "SiteInfoItems.runTimes" }}</dt>
+      <dd class="item-count" id="runTimes" data-publish-date="{{ $siteInfo.Get "last" }}"></dd>
+    </div>
+
+    <div class="siteinfo-item">
+      <dt class="item-name"><i class="fa fa-font" aria-hidden="true"></i>{{ T "SiteInfoItems.words" }}</dt>
+      <dd class="item-count" id="wordsCount" data-count="{{ $siteInfo.Get "totalWords" }}"></dd>
+    </div>
+    <div class="siteinfo-item">
+      <dt class="item-name"><i class="fa fa-mug-hot" aria-hidden="true"></i>{{ T "SiteInfoItems.readTimes" }}</dt>
+      <dd class="item-count" id="readTimes" data-times="{{ $siteInfo.Get "totalTimes" }}"></dd>
+    </div>
+    <div class="siteinfo-item">
+      <dt class="item-name"><i class="fa fa-clock-rotate-left" aria-hidden="true"></i>{{ T "SiteInfoItems.lastUpdate" }}</dt>
+      <dd class="item-count" id="last-push-date" data-last-push-date="{{ $siteInfo.Get "first" }}"></dd>
+    </div>
+  </dl>
+</section>

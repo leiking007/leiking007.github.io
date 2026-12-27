@@ -1,0 +1,36 @@
+{{ define "title" }}
+{{ .Params.Title | default (T .Section) | default .Section }} - {{ .Site.Title }}
+{{ end }}
+{{ define "main_inner_class" }}archive posts-collapse{{ end }}
+
+{{ define "main" }}
+{{- $postCount := .Scratch.Get "postsCount" -}}
+{{- $cheer := "um" -}}
+{{- if gt $postCount 210 -}}
+  {{- $cheer = "excellent" -}}
+{{- else if gt $postCount 130 -}}
+  {{- $cheer = "great" -}}
+{{- else if gt $postCount 80 -}}
+  {{- $cheer = "good" -}}
+{{- else if gt $postCount 50 -}}
+  {{- $cheer = "nice" -}}
+{{- else if gt $postCount 30 -}}
+  {{- $cheer = "ok" -}}
+{{- end }}
+<section class="post-block">
+  <header class="collection-title">
+    <h1 class="collection-header">
+      {{ T (printf "PostArchive.cheers.%s" $cheer) }}
+      {{ T "Symbol.comma" }}
+      {{ T "Terms.archives" $postCount | safeHTML }}
+      {{ T "Symbol.comma" }}
+      {{ T "PostArchive.keepOn" }}
+    </h1>
+  </header>
+
+  <div class="post-content">
+    {{ .Render "list" }}
+  </div>
+</section>
+{{ partial "pagination.html" . }}
+{{ end }}

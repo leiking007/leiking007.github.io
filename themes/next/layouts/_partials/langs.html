@@ -1,0 +1,21 @@
+{{- if hugo.IsMultilingual }}
+<nav id="i18n-translate" class="i18n-translate" aria-label="{{ T "ToolBtns.lang" }}">
+  <i class="fa fa-language" aria-hidden="true"></i>
+  <div id="lang-select" class="lang-select">
+    <button type="button" id="lang-selected" class="selected-option" aria-haspopup="listbox" aria-expanded="false">
+      <span class="flag-icon flag-icon-{{ site.Language.Lang }}" aria-hidden="true"></span>
+      <span class="selected-language">{{ site.Language.Label }}</span>
+      <i class="fa fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div id="lang-options" class="lang-options" role="listbox" aria-label="{{ T "ToolBtns.lang" }}">
+      {{- range .AllTranslations }}
+        {{- $langCode := lower .Language.Locale }}
+      <button type="button" class="lang-option" role="option" data-lang-code="{{ $langCode }}" data-lang-url="{{ .RelPermalink }}" aria-selected="{{ eq .Language.Lang site.Language.Lang }}">
+        <span class="flag-icon flag-icon-{{ $langCode }}" aria-hidden="true"></span>
+        <span class="lang-name">{{ .Language.Label }}</span>
+      </button>
+      {{- end }}
+    </div>
+  </div>
+</nav>
+{{- end }}

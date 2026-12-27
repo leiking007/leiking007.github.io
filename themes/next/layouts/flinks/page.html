@@ -1,0 +1,41 @@
+{{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }}
+
+{{ define "main_inner_class" }}flinks posts-expand{{ end }}
+
+{{ define "main" }}
+{{- $flinksData := hugo.Data.flinks -}}
+{{- if .IsTranslated -}}
+  {{- $flinksData = index hugo.Data.flinks .Lang -}}
+{{- end -}}
+<article class="flinks-block">
+  <h1 class="flinks-header">{{ .Title }}</h1>
+  <div class="flinks-body">
+    <div class="flinks-lists">
+      {{- range $flinksData }}
+      <section class="flinks-list">
+        <h2 class="flinks-list-title">{{ .FLinksTitle | safeHTML }}</h2>
+        {{- with .FLinksDesc }}
+        <p class="flinks-list-desc">{{ . | safeHTML }}</p>
+        {{- end }}
+        <ul class="flinks-list-items">
+          {{- range .FLinksList }}
+            {{- if .visible }}
+          <li class="flinks-list-item">
+            <a href="{{ .link }}" rel="external nofollow noopener noreferrer" title="{{ .name }}" target="_blank">
+              <span class="flinks-item-icon">
+                <img src="{{ .avatar }}" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="flinks-item-name">{{ .name | safeHTML }}</span>
+              <span class="flinks-item-desc" title="{{ .desc }}">{{ .desc | safeHTML }}</span>
+            </a>
+          </li>
+            {{- end }}
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+    <div class="flinks-page-desc">{{ .Content }}</div>
+  </div>
+</article>
+{{ end }}

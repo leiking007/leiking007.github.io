@@ -1,0 +1,33 @@
+{{- /* Page-only scripts: tag switching, image viewer, code clipboard, math and Mermaid. */ -}}
+{{- if and (in (slice "taxonomy" "term") .Kind) (eq .Data.Plural "tags") -}}
+  {{- $tagSwitch := resources.Get "js/tag-switch.js" -}}
+  {{- if hugo.IsProduction -}}
+    {{- $tagSwitch = $tagSwitch | minify -}}
+  {{- end -}}
+  {{- $tagSwitch = $tagSwitch | fingerprint "sha256" }}
+<script src="{{ $tagSwitch.RelPermalink }}" integrity="{{ $tagSwitch.Data.Integrity }}" defer></script>
+{{- end -}}
+{{- if .IsPage -}}
+  {{- $vendor := "local" -}}
+  {{- $router := .Scratch.Get "router" -}}
+  {{- range hugo.Data.resources.js -}}
+    {{- if eq .name "viewerjs" -}}
+      {{- $viewerScript := partial "_funs/get_cdn_res.html" (dict "res" . "vendor" $vendor "router" $router) }}
+<script src="{{ $viewerScript }}" crossorigin="anonymous" defer></script>
+    {{- end -}}
+  {{- end -}}
+
+  {{- if .Store.Get "codeblock" -}}
+    {{- partial "_funs/get_plugin.html" (dict "ctx" . "class" "others" "plugin" "clipboard.js") -}}
+  {{- end -}}
+
+  {{- $shortcodeParams := .Store.Get "scParams" -}}
+
+  {{- if .Params.math -}}
+    {{- partial "_funs/get_plugin.html" (dict "ctx" . "class" "others" "plugin" "math.js") -}}
+  {{- end -}}
+
+  {{- if $shortcodeParams.mermaid -}}
+    {{- partial "_funs/get_plugin.html" (dict "ctx" . "class" "others" "plugin" "mermaid.js") -}}
+  {{- end -}}
+{{- end -}}

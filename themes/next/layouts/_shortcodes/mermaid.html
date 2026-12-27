@@ -1,0 +1,6 @@
+{{- $align := .Get "align" | default "center" -}}
+{{- if not (in (slice "left" "center" "right") $align) }}{{ $align = "center" }}{{ end -}}
+<div class="mermaid mermaid--{{ $align }}">
+  {{ .Inner | safeHTML }}
+</div>
+{{- .Page.Store.SetInMap "scParams" "mermaid" true -}}
