@@ -15,7 +15,7 @@ enableEmoji: true
 enableRobotsTXT: true
 
 pagination:
-  pagerSize: 4
+  pagerSize: 9
 
 minify:
   minifyOutput: true
