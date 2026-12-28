@@ -27,9 +27,6 @@
       <section class="site-overview-wrap sidebar-panel" id="sidebar-overview" role="tabpanel" aria-labelledby="sidebar-tab-overview">
         {{ partialCached "sidebar/overview.html" . }}
         {{ partialCached "sidebar/note.html" . }}
-        {{- with .Scratch.Get "sidebar" }}
-          {{ partialCached . $ }}
-        {{- end }}
       </section>
     </div>
   </div>

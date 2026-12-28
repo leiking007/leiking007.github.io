@@ -1,7 +1,5 @@
 {{ partial "head/meta.html" . }}
 {{ partial "head/opengraph.html" . }}
-{{ partial "head/social.html" . }}
-{{ partial "head/verify.html" . }}
 
 {{- $themeInit := resources.Get "js/theme-init.js" -}}
 {{- if hugo.IsProduction -}}
@@ -11,4 +9,3 @@
 <script src="{{ $themeInit.RelPermalink }}" integrity="{{ $themeInit.Data.Integrity }}"></script>
 
 {{ partial "head/styles.html" . }}
-{{ partialCached "head/script/analytics.html" . }}

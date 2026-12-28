@@ -1,64 +1,6 @@
-
-{{/** Short code params **/}}
-{{ $scParam := .Store.Get "scParams" }}
-
+{{- /* Per-page runtime configuration */ -}}
 {{ $pageCfg := dict
-  "isHome"    .IsHome
-  "isPage"    .IsPage
-  "toc"       (default true .Params.Toc)
-  "permalink" (.Page.Permalink | absURL)
-  "path"      (.Page.Permalink | path.Base)
-  "title"     .Page.Title
+  "isPage" .IsPage
+  "toc"    (default true .Params.Toc)
 }}
-
-{{/** Append clipboard plugin */}}
-{{ if .Store.Get "codeblock" }}
-{{ $clipboard := dict
-  "js"  hugo.Data.resources.plugins.clipboard.js
-}}
-{{ $pageCfg = merge $pageCfg (dict "clipboard" $clipboard) }}
-{{ end }}
-
-{{/** Append APlayer plugin */}}
-{{ if $scParam.music }}
-{{ $aplayer := dict
-  "js"  hugo.Data.resources.plugins.music.js
-  "css" hugo.Data.resources.plugins.music.css
-}}
-{{ $pageCfg = merge $pageCfg (dict "music" $aplayer) }}
-{{ end }}
-
-{{/* Append post expired config (disabled globally; can be enabled per page) */}}
-{{ $expired := default false .Params.Expired }}
-{{ $pageCfg = merge $pageCfg (dict "expired" $expired) }}
-{{ if $expired }}
-{{ $expiredTips := dict
-  "info" (T "PostMeta.expired.info")
-  "warn" (T "PostMeta.expired.warn")
-}}
-{{ $pageCfg = merge $pageCfg (dict "expiredTips" $expiredTips) }}
-{{ end }}
-
-{{/* Append mermaid plugin */}}
-{{ if $scParam.mermaid }}
-{{ $mermaid := dict
-  "js"  hugo.Data.resources.plugins.mermaid.js
-}}
-{{ $pageCfg = merge $pageCfg (dict "mermaid" $mermaid) }}
-{{ end }}
-
-{{/* Append math render plugin */}}
-{{ with .Params.math }}
-{{ $math := dict
-  "render" .
-  "js"  (index hugo.Data.resources.plugins .).js
-}}
-
-{{ if eq . "katex" }}
-  {{ $math = merge $math ( dict "css" hugo.Data.resources.plugins.katex.css ) }}
-{{ end }}
-
-{{ $pageCfg = merge $pageCfg (dict "math" $math) }}
-{{ end }}
-
 <script class="next-config" data-name="page" type="application/json">{{ $pageCfg }}</script>

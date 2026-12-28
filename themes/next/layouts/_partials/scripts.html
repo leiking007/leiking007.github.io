@@ -1,2 +1,29 @@
-{{ partialCached "head/script/global.html" . }}
-{{ partial "head/script/plugins.html" . }}
+{{ partial "head/config.html" . }}
+<script class="next-config" data-name="main" type="application/json">{{ .Scratch.Get "config" }}</script>
+
+{{- $mainScript := slice
+  (resources.Get "js/config.js")
+  (resources.Get "js/utils.js")
+  (resources.Get "js/search.js")
+  (resources.Get "js/next-boot.js") | resources.Concat "js/main.js" }}
+{{- if hugo.IsProduction -}}
+  {{- $mainScript = $mainScript | minify -}}
+{{- end -}}
+{{- $mainScript = $mainScript | fingerprint "sha256" }}
+<script src="{{ $mainScript.RelPermalink }}" integrity="{{ $mainScript.Data.Integrity }}" defer></script>
+
+{{- if and (in (slice "taxonomy" "term") .Kind) (eq .Data.Plural "tags") }}
+  {{ partial "script.html" "js/tag-switch.js" }}
+{{- end }}
+
+{{- if .IsPage }}
+  {{- $scParams := .Store.Get "scParams" }}
+  <script src="{{ "/js/3rd/viewerjs/1.11.6/viewer.min.js" | relURL }}" crossorigin="anonymous" defer></script>
+  {{- if .Store.Get "codeblock" }}
+    {{ partial "script.html" "js/clipboard.js" }}
+  {{- end }}
+  {{- if $scParams.mermaid }}
+    <script src="{{ "/js/3rd/mermaid/10.9.1/mermaid.min.js" | relURL }}" crossorigin="anonymous" defer></script>
+    {{ partial "script.html" "js/mermaid.js" }}
+  {{- end }}
+{{- end }}

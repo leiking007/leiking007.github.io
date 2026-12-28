@@ -25,7 +25,5 @@ url: about.html
 当前页面就是 `exampleSite` 的中文示例，英文版本位于 [English](/en-us/about.html)。示例站点使用站点根目录的 `hugo.yaml` 单文件配置，中文与英文内容分别放在 `content/zh-cn/` 与 `content/en-us/`。
 
 {{< note info >}}
-示例站点用于演示主题功能，面包屑、打赏、音乐播放器等均使用本地资源。
+示例站点用于演示主题功能，面包屑、打赏等均使用本地资源。
 {{< /note >}}
-
-{{< music url="/music/sky.mp3" name="天空之城" artist="宫崎骏" cover="/music/gongqijun.jpg" autoplay="true" >}}

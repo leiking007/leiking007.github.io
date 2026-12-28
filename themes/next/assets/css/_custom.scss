@@ -170,6 +170,13 @@ a {
   color: var(--selection-color);
 }
 
+/* 深色品牌区与首页 Hero 使用浅色前景，避免选区文字被深色覆盖而看不见 */
+.site-brand-container ::selection,
+.home-hero ::selection {
+  background: rgba(243, 193, 126, 0.38);
+  color: var(--cover-ink-strong);
+}
+
 :where(a, button, [role="button"], input, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
@@ -473,18 +480,6 @@ a {
 .links-of-social-item a:hover {
   background: var(--menu-item-bg-color);
   color: var(--link-color);
-}
-
-.cc-license {
-  margin-top: 10px;
-}
-
-.cc-license img {
-  opacity: 0.85;
-}
-
-.cc-license .cc-opacity:hover {
-  opacity: 1;
 }
 
 .site-overview-item.links-of-blogroll {
@@ -992,45 +987,6 @@ a {
   margin-bottom: 0;
 }
 
-.post-body :is(.post-alert-info, .post-alert-note, .post-alert-help, .post-alert-error, .post-alert-warning, .post-alert-success, .post-alert-important) {
-  --alert-accent: #4a90e2;
-  --alert-title: #3a7bc8;
-
-  margin: 1.5em 0;
-  padding: 13px 16px 13px 18px;
-  border-left: 6px solid var(--alert-accent);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: var(--card-bg-color);
-  color: var(--text-color);
-  font-size: 0.92em;
-  line-height: 1.8;
-}
-
-.post-body .post-alert-note { --alert-accent: #17a2b8; --alert-title: #1793a6; }
-.post-body .post-alert-help { --alert-accent: #967adc; --alert-title: #8568c9; }
-.post-body .post-alert-error { --alert-accent: #dc3545; --alert-title: #dc3545; }
-.post-body .post-alert-warning { --alert-accent: #f39c12; --alert-title: #d4880c; }
-.post-body .post-alert-success { --alert-accent: #32a852; --alert-title: #2e9a4b; }
-.post-body .post-alert-important { --alert-accent: #007bff; --alert-title: #0a74e6; }
-
-.post-body .post-alert-title {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0 0 4px;
-  color: var(--alert-title);
-  font-weight: 700;
-  letter-spacing: 0.03em;
-}
-
-.post-body .post-alert-content p:last-child {
-  margin-bottom: 0;
-}
-
-.post-body .post-expired-content {
-  margin: 0;
-}
-
 /* 行内代码与代码块 */
 .post-body code {
   padding: 0.14em 0.42em;
@@ -1119,6 +1075,11 @@ a {
   font-family: var(--font-mono);
   line-height: 1.65;
   tab-size: 4;
+}
+
+/* 移除 pre 行盒 strut 对行号列的额外撑高，保证行号与代码逐行对齐 */
+.post-body .highlight pre > code {
+  display: block;
 }
 
 .post-body .highlight > .chroma > pre {
@@ -1420,10 +1381,6 @@ a {
 
 .post-copyright {
   margin-top: 18px;
-}
-
-.post-copyright .cc-icon {
-  display: none;
 }
 
 .post-copyright ul {
@@ -1982,8 +1939,6 @@ a {
 
 .flinks-block .flinks-page-desc {
   margin-top: 20px;
-  color: var(--muted-color);
-  font-size: 0.9em;
 }
 
 /* 10. 页脚、浮动按钮与搜索弹层 */

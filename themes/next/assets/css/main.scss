@@ -1,5 +1,4 @@
-// CSS Style Guide          : https://codeguide.co/#css
-// Theme style variables are hardcoded here; site hugo.yaml only keeps site identity/content config.
+// Theme style variables. Site hugo.yaml only keeps site identity/content config.
 // Base
 $darkmode                   : false;
 
@@ -9,15 +8,9 @@ $mobile_layout_economy      : true;
 $theme_color_dark           : #0e2b28;
 $theme_color_light          : #1b4a44;
 
-// Header
-$github_banner_enable       : false;
-
 // Footer
 $footer_icon_color          : #e7a45c;
 $footer_icon_animated       : true;
-$footer_beian_enable        : false;
-$footer_vendors_enable      : false;
-$footer_vendors_imgs_width  : ();
 
 // Font
 $font_enable                : true;
@@ -35,31 +28,26 @@ $highlight_dark_background  : #1c1b1b;
 $highlight_dark_foreground  : #fff;
 $highlight_light_background : #565656;
 $highlight_light_foreground : #fff;
-
-$codeblock_copy_btn_enable   : true;
-$codeblock_style             : mac;
-$codeblock_max_height        : 480;
+$codeblock_copy_btn_enable  : true;
+$codeblock_style            : mac;
+$codeblock_max_height       : 480;
 
 // Sidebar
 $sidebar_offset             : 12;
 $sidebar_padding            : 18;
 $sidebar_position           : left;
-$sidebar_width              : 256;
+$sidebar_width              : 280;
 
-$motion_enable              : false;
-$motion_transition_sidebar  : fadeInUp;
-
+// Back to top
 $back2top_enable            : true;
 $back2top_scrollpercent     : true;
 $back2top_sidebar           : false;
 
+// Sidebar widgets
 $avatar_rotated             : true;
 $avatar_rounded             : true;
-$site_state                 : true;
 $social_icons_only          : false;
-$social_icons_transition    : true;
 $links_settings_layout      : inline;
-$toc_enable                 : true;
 $toc_number                 : true;
 $toc_expand_all             : false;
 $toc_wrap                   : false;
@@ -67,18 +55,8 @@ $toc_wrap                   : false;
 // Posts
 $creative_commons_post      : true;
 $follow_me                  : true;
-$motion_trans_coll_header   : slideInRight;
-$motion_trans_post_block    : fadeIn;
-$motion_trans_post_body     : fadeInDown;
-$motion_trans_post_header   : fadeInDown;
-$post_edit_enable           : false;
 $post_meta_item_text        : true;
-$reward_settings_animation  : false;
 $post_end_tag_icon          : true;
-$post_share_enable          : false;
-$post_sharethis_set         : false;
-$post_alert_colors          : (info: #4A90E2, note: #17A2B8, help: #967ADC, error: #DC3545, warning: #F39C12, success: #32CD32, important: #007BFF);
-
 $text_align_desktop         : start;
 $text_align_mobile          : start;
 
@@ -86,10 +64,6 @@ $text_align_mobile          : start;
 $note_icons                 : true;
 $note_light_bg_offset       : 0;
 $note_style                 : simple;
-
-// Tabs
-$tabs_transition_labels     : true;
-$tabs_transition_tabs       : false;
 
 // Reading progress bar
 $reading_progress_start     : left;
@@ -99,53 +73,26 @@ $reading_progress_height    : 3px;
 $reading_progress_position  : top;
 $reading_progress_reversed  : false;
 
-// Thirdparty
-$related_posts_enable       : false;
-$pdf_enable                 : false;
-$pdf_height                 : 500px;
-
-// Search engine
-$algolia_search_enable      : false;
+// Search
 $local_search_enable        : true;
 
-// Online IM
-$gitter_enable              : false;
-
-// 
 // Variables Layer
-// --------------------------------------------------
 @import '_variables/base';
-/* Gemini Scheme Style */
 @import '_variables/Gemini';
-// TODO
-//@import 'theme.injects.variable';
 
 // Mixins Layer
-// --------------------------------------------------
 @import '_mixins';
-// TODO
-//@import 'theme.injects.mixin';
 
 // Dark mode colors
-// --------------------------------------------------
 @import '_colors';
 
 // Common Layer
-// --------------------------------------------------
-
-// Scaffolding
 @import '_common/scaffolding';
-
-// Layout
 @import '_common/outline';
-
-// Components
 @import '_common/components';
 
 // Schemes Layer
-// --------------------------------------------------
 @import '_schemes/Gemini/';
 
 // Custom Theme Layer
-// --------------------------------------------------
 @import 'custom';

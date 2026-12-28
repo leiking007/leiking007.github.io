@@ -1,9 +1,3 @@
-{{- $favicon := dict
-  "icon"          "/imgs/icons/favicon.ico"
-  "small"         "/imgs/icons/favicon_16x16_next.png"
-  "medium"        "/imgs/icons/favicon_32_32_next.png"
-  "appleTouchIcon" "/imgs/icons/apple_touch_icon_next.png"
--}}
 {{- $errorCss := resources.Get "css/404.css" -}}
 {{- if hugo.IsProduction -}}
   {{- $errorCss = $errorCss | minify -}}
@@ -22,10 +16,10 @@
   <meta name="robots" content="noindex, follow">
   <meta name="color-scheme" content="light dark">
   <title>404 · {{ site.Title }}</title>
-  <link rel="icon" href="{{ $favicon.icon }}" sizes="any">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{ $favicon.small }}">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon.medium }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ $favicon.appleTouchIcon }}">
+  <link rel="icon" href="/imgs/icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/imgs/icons/favicon_16x16_next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/imgs/icons/favicon_32_32_next.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/imgs/icons/apple_touch_icon_next.png">
   <script src="{{ $themeInit.RelPermalink }}" integrity="{{ $themeInit.Data.Integrity }}"></script>
   <link rel="stylesheet" href="{{ $errorCss.RelPermalink }}" integrity="{{ $errorCss.Data.Integrity }}">
 </head>

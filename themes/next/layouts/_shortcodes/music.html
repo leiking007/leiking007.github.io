@@ -1,6 +1,0 @@
-{{- $theme := .Get "theme" | default "#448aff" -}}
-{{- $attributes := slice "id" "server" "type" "auto" "url" "name" "artist" "cover" "fixed" "mini" "autoplay" "loop" "order" "volume" "mutex" "list-folded" -}}
-<meting-js theme="{{ $theme }}"
-{{- range $attribute := $attributes }}{{ with $.Get $attribute }} {{ $attribute }}="{{ . }}"{{ end }}{{ end }}
-{{- with .Get "list-max-height" }} list-max-height="{{ . }}px"{{ end }}></meting-js>
-{{- .Page.Store.SetInMap "scParams" "music" true -}}

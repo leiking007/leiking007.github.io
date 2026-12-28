@@ -16,8 +16,4 @@
   {{ printf (T "Footer.powerby") $poweredLinks | safeHTML }}
 </div>
 
-{{- with .Scratch.Get "footer" }}
-  {{ partialCached . $ }}
-{{- end }}
-
 {{ partialCached "footer/note.html" . }}

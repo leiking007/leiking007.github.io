@@ -33,8 +33,8 @@
         margin: 20px 0 8px;
       }
 
-      // Rewrite paddings & margins inside tags.
-      .note, .tabs .tab-content .tab-pane {
+      // Rewrite paddings & margins inside the note shortcode.
+      .note {
         h1, h2, h3, h4, h5, h6 {
           margin: 0 5px;
         }
@@ -45,8 +45,7 @@
         margin: 0 0 10px;
       }
 
-      // Rewrite paddings & margins inside tags.
-      .note > p, .tabs .tab-content .tab-pane > p {
+      .note > p {
         padding: 0 5px;
       }
 
@@ -63,10 +62,6 @@
             padding-left: 35px !important;
           }
         }
-      }
-
-      .tabs .tab-content .tab-pane {
-        padding: 10px 10px 0 !important;
       }
     }
 

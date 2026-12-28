@@ -1,7 +1,4 @@
-# next theme's custom config
+# next theme metadata
 
 hugoVersion: 0.158.0
-
 version: 4.9.0
-
-domain: hugo-next.eu.org

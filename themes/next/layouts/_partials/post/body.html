@@ -6,16 +6,6 @@
     {{ .Summary }}
   {{- end -}}
 {{- else -}}
-  {{- if .Params.Expired }}
-  <aside class="post-expired-tip" id="post-expired-tip" aria-live="polite">
-    <p class="post-expired-title">
-      <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
-      <span>{{ T "PostMeta.expired.title" }}</span>
-    </p>
-    <p id="post-expired-content" class="post-expired-content"></p>
-  </aside>
-  {{- end }}
-
   {{ .Summary }}
   <span id="more" class="post-more-anchor" aria-hidden="true"></span>
   {{ .ContentWithoutSummary }}

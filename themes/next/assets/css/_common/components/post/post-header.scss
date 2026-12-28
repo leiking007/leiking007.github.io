@@ -10,24 +10,6 @@
   margin: initial;
   @include word-wrap();
 
-  @if $post_edit_enable {
-    .post-edit-link {
-      border-bottom: 0;
-      color: $grey;
-      float: right;
-      font-size: $font-size-larger;
-      margin-left: -1.2em;
-      transition: color $transition-ease-in;
-
-      @include mobile-small() {
-        margin-left: initial;
-      }
-
-      &:hover {
-        color: $sidebar-highlight;
-      }
-    }
-  }
 }
 
 .posts-expand .post-title-link {

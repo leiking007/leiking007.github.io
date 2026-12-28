@@ -1,7 +1,5 @@
-{{- $endLineTip := "~ 感谢读到这里，愿你有新的发现 ~" -}}
-/* Site-config driven values, kept in a cacheable stylesheet instead of an inline <style>. */
 :root {
-  --post-end-tip: {{ $endLineTip | jsonify }};
+  --post-end-tip: "~ 感谢读到这里，愿你有新的发现 ~";
 }
 
 .post-footer hr::after,
@@ -9,10 +7,6 @@
   content: var(--post-end-tip);
 }
 
-{{- $scParam := .Store.Get "scParams" }}
-{{- if $scParam.mermaid }}
-
 .mermaid--left { text-align: left; }
 .mermaid--center { text-align: center; }
 .mermaid--right { text-align: right; }
-{{- end }}

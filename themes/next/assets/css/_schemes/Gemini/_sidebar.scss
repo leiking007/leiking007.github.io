@@ -10,9 +10,6 @@
     display: none;
   }
 
-  @if $motion_enable and $motion_transition_sidebar {
-    visibility: hidden;
-  }
 }
 
 .sidebar-toggle {

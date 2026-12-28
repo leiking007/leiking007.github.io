@@ -1,34 +1,19 @@
-{{/* Third-party stylesheets: skip assets the current page does not need. */}}
-{{- $motion := false -}}
-{{- $vendor := "local" -}}
-{{- $router := .Scratch.Get "router" -}}
-{{- range hugo.Data.resources.css -}}
-  {{- $skip := or (and (eq .name "animate.css") (not $motion)) (and (eq .name "viewerjs") (not $.IsPage)) -}}
-  {{- if not $skip }}
-    {{- $pluginCss := partial "_funs/get_cdn_res.html" (dict "res" . "vendor" $vendor "router" $router) }}
-<link rel="stylesheet" href="{{ $pluginCss }}">
-  {{- end -}}
+{{- /* Third-party and theme stylesheets */ -}}
+<link rel="stylesheet" href="{{ "/js/3rd/font-awesome/6.7.2/css/all.min.css" | relURL }}">
+{{- if .IsPage }}
+<link rel="stylesheet" href="{{ "/js/3rd/viewerjs/1.11.6/viewer.min.css" | relURL }}">
 {{- end }}
 
-{{/* Theme styles compiled from SCSS and fingerprinted for long-term caching. */}}
-{{- $scss := resources.Get "css/main.scss" -}}
-{{- $scss = $scss | resources.ExecuteAsTemplate "main.scss" . -}}
-{{- $css := $scss | toCSS (dict "targetPath" "css/main.css" "outputStyle" "expanded") -}}
+{{- $css := resources.Get "css/main.scss" | toCSS (dict "targetPath" "css/main.css" "outputStyle" "expanded") }}
 {{- if hugo.IsProduction -}}
   {{- $css = $css | minify -}}
 {{- end -}}
 {{- $css = $css | fingerprint "sha256" }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
-{{/* Config-driven rules (footer end-line tip, Mermaid alignment) without inline <style>. */}}
-{{- $extend := resources.Get "css/extend.css" | resources.ExecuteAsTemplate "css/extend.css" . -}}
+{{- $extend := resources.Get "css/extend.css" }}
 {{- if hugo.IsProduction -}}
   {{- $extend = $extend | minify -}}
 {{- end -}}
 {{- $extend = $extend | fingerprint "sha256" }}
 <link rel="stylesheet" href="{{ $extend.RelPermalink }}" integrity="{{ $extend.Data.Integrity }}">
-
-{{/* Site-specific design layer. */}}
-{{- with .Scratch.Get "style" }}
-<link rel="stylesheet" href="{{ . | relURL }}">
-{{- end }}

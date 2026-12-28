@@ -1,20 +1,7 @@
-{{- $license := cond (isset .Params "license") .Params.license "by-nc-sa" -}}
-{{- $locale := upper site.Language.Locale -}}
-{{- $langCode := substr site.Language.Locale 0 2 -}}
-{{- if in (slice "ZH-CN" "ZH" "ZH-CHS") $locale }}{{ $langCode = "zh-hans" }}{{ end -}}
-{{- if in (slice "ZH-CHT" "ZH-HK" "ZH-MO" "ZH-TW" "ZH-SG") $locale }}{{ $langCode = "zh-hant" }}{{ end -}}
-{{- $licenseKey := upper $license -}}
-{{- $licenseUrl := printf "https://creativecommons.org/licenses/%s/4.0/deed.%s" (lower $license) $langCode -}}
-{{- $imageName := replace $license "-" "_" -}}
-{{- if in (slice "CC0" "CC-ZERO") $licenseKey -}}
-  {{- $licenseKey = "CC0" -}}
-  {{- $imageName = "cc_zero" -}}
-  {{- $licenseUrl = printf "https://creativecommons.org/publicdomain/zero/1.0/deed.%s" $langCode -}}
-{{- end -}}
+{{- $licenseKey := "BY-NC-SA" -}}
+{{- $licenseUrl := "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" -}}
 {{- $licenseLink := printf `<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>` $licenseUrl $licenseKey -}}
-{{- $byAi := cond (isset .Params "byai") .Params.byAi false -}}
 <section class="post-copyright" aria-label="{{ T "PostCopyRight.title" }}">
-  <img src="{{ "imgs/cc/cc.svg" | relURL }}" class="cc-icon" width="75" height="75" alt="{{ T "Sidebar.label.ccommons" }}" title="{{ T "Sidebar.label.ccommons" }}">
   <ul>
     <li class="post-copyright-title">
       <strong>{{ print (T "PostCopyRight.title") (T "Symbol.colon") }}</strong>
@@ -45,13 +32,11 @@
     <li>
       <div class="license-icons">
         <a href="{{ $licenseUrl }}" target="_blank" rel="noopener noreferrer">
-          <img src="{{ printf "imgs/cc/big/%s.svg" $imageName | relURL }}" alt="{{ $licenseKey }}" title="{{ $licenseKey }}" loading="lazy" decoding="async">
+          <img src="{{ "imgs/cc/big/by_nc_sa.svg" | relURL }}" alt="{{ $licenseKey }}" title="{{ $licenseKey }}" loading="lazy" decoding="async">
         </a>
-        {{- if not $byAi }}
         <a href="https://notbyai.fyi" target="_blank" rel="noopener noreferrer">
-          <img src="{{ printf "imgs/notbyai/%s/white.svg" $langCode | relURL }}" alt="Not By AI" title="Not By AI" loading="lazy" decoding="async">
+          <img src="{{ "imgs/notbyai/zh-hans/white.svg" | relURL }}" alt="Not By AI" title="Not By AI" loading="lazy" decoding="async">
         </a>
-        {{- end }}
       </div>
     </li>
   </ul>

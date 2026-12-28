@@ -1,0 +1,7 @@
+{{- /* Fingerprinted deferred script */ -}}
+{{- $script := resources.Get . -}}
+{{- if hugo.IsProduction -}}
+  {{- $script = $script | minify -}}
+{{- end -}}
+{{- $script = $script | fingerprint "sha256" }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>

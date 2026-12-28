@@ -1,4 +1,4 @@
-@if $local_search_enable or $algolia_search_enable {
+@if $local_search_enable {
   .search-active {
     overflow: hidden;
   }
@@ -139,54 +139,6 @@
     border-bottom: 1px dashed $red;
     color: $red;
     font-weight: bold;
-  }
-}
-
-@if $algolia_search_enable {
-  .search-input-container {
-    flex-grow: 1;
-
-    form {
-      padding: 2px;
-    }
-  }
-
-  .search-stats {
-    align-items: center;
-    display: flex;
-    justify-content: space-between;
-
-    img {
-      height: 1em;
-      margin: 0;
-    }
-  }
-
-  .algolia-pagination {
-    // Override default style of ul
-    //margin: 40px 0;
-    opacity: 1;
-    padding: 0;
-    font-size: $font-size-smallest;
-    margin-bottom: -16px;
-
-    .pagination {
-      visibility: visible;
-      margin: 0;
-    }
-
-    .pagination-item {
-      display: inline-block;
-    }
-
-    .current .page-number {
-      @extend %page-number-current;
-      cursor: default;
-    }
-
-    .disabled-item {
-      visibility: hidden;
-    }
   }
 }
 

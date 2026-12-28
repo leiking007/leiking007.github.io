@@ -7,14 +7,6 @@
   }
 }
 
-.custom-logo-image {
-  margin-top: 20px;
-
-  @include tablet-mobile() {
-    display: none;
-  }
-}
-
 .brand {
   border-bottom: 0;
   color: var(--brand-color);
@@ -38,12 +30,4 @@
   color: $subtitle-color;
   font-size: $font-size-subtitle;
   margin: 10px 0;
-}
-
-.use-motion {
-  .site-title, .site-subtitle, .custom-logo-image {
-    opacity: 0;
-    position: relative;
-    top: -10px;
-  }
 }

@@ -1,9 +1,7 @@
 # ===============================================================
 # 知微录 · Hugo 站点配置
-# 主题：next（Hugo NexT，Gemini 布局）
-# 要求：Hugo Extended >= 0.158.0
-# 说明：主题样式、功能开关与布局参数已固化在 themes/next 代码中，
-#       这里只保留站点身份、导航、Markdown 与搜索输出等必要配置。
+# 主题：next（Hugo NexT布局）
+# 运行：hugo server
 # ===============================================================
 
 baseURL: https://zhiweilu.example/
@@ -92,12 +90,12 @@ params:
   keywords: 知微录,Hugo,NexT,Gemini,技术博客,阅读笔记,生活随笔
 
   socials:
-    social0: GitHub || https://github.com/ || fab fa-github
-    social1: RSS || /rss.xml || fa fa-rss
-    social2: 写信 || mailto:hello@zhiweilu.example || fa fa-envelope
+    # social0: GitHub || https://github.com/ || fab fa-github
+    # social1: RSS || /rss.xml || fa fa-rss
+    # social2: 写信 || mailto:hello@zhiweilu.example || fa fa-envelope
 
   links:
-    link0: Hugo || https://gohugo.io/
-    link1: Hugo NexT || https://hugo-next.eu.org/
-    link2: Go 语言 || https://go.dev/
-    link3: MDN Web Docs || https://developer.mozilla.org/
+    # link0: Hugo || https://gohugo.io/
+    # link1: Hugo NexT || https://hugo-next.eu.org/
+    # link2: Go 语言 || https://go.dev/
+    # link3: MDN Web Docs || https://developer.mozilla.org/

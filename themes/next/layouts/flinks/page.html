@@ -4,9 +4,6 @@
 
 {{ define "main" }}
 {{- $flinksData := hugo.Data.flinks -}}
-{{- if .IsTranslated -}}
-  {{- $flinksData = index hugo.Data.flinks .Lang -}}
-{{- end -}}
 <article class="flinks-block">
   <h1 class="flinks-header">{{ .Title }}</h1>
   <div class="flinks-body">
@@ -35,7 +32,7 @@
       </section>
       {{- end }}
     </div>
-    <div class="flinks-page-desc">{{ .Content }}</div>
+    <div class="flinks-page-desc post-body">{{ .Content }}</div>
   </div>
 </article>
 {{ end }}
