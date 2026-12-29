@@ -983,6 +983,14 @@ podman run -d \
 -e SYSDBA_PWD=Dm123456. \
 -v /docker/dmdata:/opt/dmdbms/data \
 swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/emhui/dm8_single:dm8_20230808_rev197096_x86_rh6_64
+
+# dbx
+podman run -d \
+--pull=always \
+--name dbx \
+-p 4224:4224 \
+-v /data/dockervm/dbx-data:/app/data \
+docker.cnb.cool/dbxio.com/dbx:latest
 ```
 
 ### 中间件
