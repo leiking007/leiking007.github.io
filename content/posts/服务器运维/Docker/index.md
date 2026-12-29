@@ -961,10 +961,10 @@ docker run -dit \
 docker run -d \
 --name oracle-xe-21 \
 -p 1521:1521 \
--v /docker/oraclexe21/oradata:/opt/oracle/oradata \
+-v /data/dockervm/oraclexe21/oradata:/opt/oracle/oradata \
 -e ORACLE_PASSWORD=123456 \
 -e ORACLE_CHARACTERSET=AL32UTF8 \
-docker.io/gvenzl/oracle-xe:21-slim
+swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/gvenzl/oracle-xe:21-slim
 
 
 #postgresql
